@@ -1,0 +1,145 @@
+﻿@model CPSolutions.Models.Users
+
+@using (Ajax.BeginForm("Create", "Users", new AjaxOptions()
+{
+    OnSuccess = "fnSuccess",
+    OnFailure = "fnFailure",
+    HttpMethod = "POST",
+}))
+{
+    <h4 class="pt-3">Create new user</h4>
+    <hr />
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-5">
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.Status, new SelectList(ViewBag.ListForStatus), htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Status, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Gender, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.Gender, new SelectList(ViewBag.ListForGender), htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Gender, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col">
+                        <button id="SubBtn" onclick="spin()" type="submit" class="btn BlueBg">Create New</button>
+                        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn DarkBg" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <p id="Submitted"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-7">
+            <div class="form-horizontal">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Role, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.Role, new SelectList(ViewBag.ListForRole), htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.Role, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Phone, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Phone, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Phone, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Location, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Location, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Location, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+}
+
+
+<script>
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $("#SubBtn").html(spinner);
+    }
+
+    function fnSuccess(data) {
+        $("#SubBtn").html("Create New");
+        clearInputFields();
+        $("#Submitted").removeClass().addClass("text-success btn");
+        $("#Submitted").html("New user created successfully!");
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.log(data);
+    }
+
+    function fnFailure(error) {
+        $("#SubBtn").html("Create New");
+        $("#Submitted").removeClass().addClass("text-danger btn");
+        $("#Submitted").html("Submission Failure!");
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.error(error);
+    }
+
+    function clearInputFields() {
+        // Select all input elements on the page
+        const inputFields = document.querySelectorAll('input');
+
+        // Loop through each input element and set its value to null
+        inputFields.forEach(input => {
+            input.value = null;
+        });
+    }
+
+</script>

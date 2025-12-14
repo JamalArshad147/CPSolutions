@@ -1,0 +1,273 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.EnterpriseServices;
+using System.Linq;
+using System.Net;
+using System.Web;
+using System.Web.Mvc;
+using CPSolutions.Models;
+using Microsoft.Ajax.Utilities;
+using Newtonsoft.Json;
+
+namespace CPSolutions.Controllers
+{
+    public class BidsController : Controller
+    {
+        private CPSDBEntities db = new CPSDBEntities();
+
+        // GET: Bids
+        public ActionResult Index()
+        {
+            string userRole = LoginViewModel.GetUserRole(User.Identity.Name);
+            int userId = LoginViewModel.GetUserId(User.Identity.Name);
+            List<Bid> bids;
+            if (userRole == "Employee")
+            {
+
+                bids = db.Bid.Include(b => b.Users).Where(b => b.EmployeeId == userId).ToList();
+                return PartialView(bids);
+            }
+
+            bids = db.Bid.Include(b => b.Users).ToList();
+            return PartialView(bids);
+        }
+
+        public JsonResult UserBids(int userId)
+        {
+            UserBids userBids = db.UserBids.Include(b => b.Users).Include(b => b.Bid).FirstOrDefault(x => x.UserId == userId);
+
+            var Bids = userBids;
+
+            var json = JsonConvert.SerializeObject(Bids);
+
+            return Json(json, JsonRequestBehavior.AllowGet);
+        }
+
+
+        public ActionResult BidNow(int id)
+        {
+
+            var bid = db.Bid.Include(b => b.Users).FirstOrDefault(x => x.BidId == id);
+            return PartialView(bid);
+        }
+
+        [HttpPost]
+        public JsonResult BidNow(Bid bid)
+        {
+            int userId = LoginViewModel.GetUserId(User.Identity.Name);
+            try
+            {
+                // Check if the user has already placed a bid
+                var alreadyBidded = db.UserBids.FirstOrDefault(x => x.UserId == userId && x.BidId == bid.BidId);
+
+                if (alreadyBidded != null)
+                {
+                    // Return JSON response indicating that the user has already bid
+                    return Json("Already Bidded!", JsonRequestBehavior.AllowGet);
+                }
+
+                // Check if the bid exists
+                if (bid != null)
+                {
+                    string bidType = bid.BidType;
+
+                    if (bidType == "Product")
+                    {
+                        // Create a new ProductBid object and populate its properties
+                        ProductBid productBid = new ProductBid()
+                        {
+                            SupplierId = userId,
+                            BidId = bid.BidId,
+                            BidAmount = bid.BidAmount,
+                            BidStatus = bid.BidStatus,
+                            DeliveryTime = bid.DeliveryTime,
+                            Description = bid.BidDescription
+                        };
+
+                        UserBids userBid = new UserBids()
+                        {
+                            BidId = bid.BidId,
+                            UserId = userId,
+                            SubmissionDateTime = DateTime.Now
+                        };
+
+                        // Add the ProductBid to the database context and save changes
+                        db.ProductBid.Add(productBid);
+                        db.UserBids.Add(userBid);
+                        db.SaveChanges();
+
+                        // Return a JSON response indicating success
+                        return Json("Submitted!", JsonRequestBehavior.AllowGet);
+                    }
+                    else if (bidType == "Service")
+                    {
+                        ServiceBid serviceBid = new ServiceBid()
+                        {
+                            SupplierId = userId,
+                            BidId = bid.BidId,
+                            BidAmount = bid.BidAmount,
+                            BidStatus = bid.BidStatus,
+                            DeliveryTime = bid.DeliveryTime,
+                            Description = bid.BidDescription
+                        };
+
+                        UserBids userBid = new UserBids()
+                        {
+                            BidId = bid.BidId,
+                            UserId = userId,
+                            SubmissionDateTime = DateTime.Now
+                        };
+
+                        db.ServiceBid.Add(serviceBid);
+                        db.UserBids.Add(userBid);
+                        db.SaveChanges();
+
+                        // Return a JSON response indicating success
+                        return Json("Submitted!", JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        // Return a JSON response indicating unsupported bid type
+                        return Json("Unsupported bid type!", JsonRequestBehavior.AllowGet);
+                    }
+                }
+                else
+                {
+                    // Return a JSON response indicating bid not found
+                    return Json("Bid not found!", JsonRequestBehavior.AllowGet);
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log the exception for further investigation
+                // You may also return an appropriate error response to the client
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
+        // GET: Bids/Create
+        public ActionResult Create()
+        {
+            ViewBag.ListForBidStatus = new List<String>() { "Open", "Closed" };
+
+            return PartialView();
+        }
+
+
+        [HttpPost]
+        public ActionResult GetProductsOrServices(string ListType)
+        {
+            if (ListType == "Product")
+            {
+                var products = db.Product.Include(p => p.Users).ToList();
+                var serializedProducts = Newtonsoft.Json.JsonConvert.SerializeObject(products);
+                ViewBag.ProductList = serializedProducts;
+
+                return Json(serializedProducts, JsonRequestBehavior.AllowGet);
+            }
+            else if (ListType == "Service")
+            {
+                var services = db.Service.Include(p => p.Users).ToList();
+                ViewBag.list = services;
+                return Json(true, JsonRequestBehavior.AllowGet);
+            }
+            else
+            {
+                return Json(false, JsonRequestBehavior.AllowGet);
+            }
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Create([Bind(Include = "BidId,BidAmount,BidStatus,DeliveryTime,BidType,BidDescription")] Bid bid)
+        {
+            if (ModelState.IsValid)
+            {
+                bid.EmployeeId = LoginViewModel.GetUserId(User.Identity.Name);
+                db.Bid.Add(bid);
+                db.SaveChanges();
+
+                return Json(true, JsonRequestBehavior.AllowGet);
+            }
+
+            ViewBag.EmployeeId = new SelectList(db.Users, "UserId", "Status", bid.EmployeeId);
+            return Json(false, JsonRequestBehavior.AllowGet);
+        }
+
+
+        public ActionResult Edit(int? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            Bid bid = db.Bid.Find(id);
+            if (bid == null)
+            {
+                return HttpNotFound();
+            }
+            ViewBag.ListForBidStatus = new List<String>() { "Open", "Closed" };
+            ViewBag.ListForBidType = new List<String>() { "Product", "Service" };
+            return PartialView(bid);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Bid bid)
+        {
+            if (ModelState.IsValid)
+            {
+                db.Entry(bid).State = EntityState.Modified;
+                db.SaveChanges();
+                return Json(true, JsonRequestBehavior.AllowGet);
+            }
+            return Json(false, JsonRequestBehavior.AllowGet);
+        }
+
+        public ActionResult Delete(int? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            Bid bid = db.Bid.Find(id);
+            if (bid == null)
+            {
+                return HttpNotFound();
+            }
+            return PartialView(bid);
+        }
+
+        // POST: Bids/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteConfirmed(int? id)
+        {
+            if (id == null)
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+            Bid bid = db.Bid.Find(id);
+            if (bid == null)
+            {
+                db.Bid.Remove(bid);
+                db.SaveChanges();
+                return Json(true, JsonRequestBehavior.AllowGet);
+            }
+            return Json(false, JsonRequestBehavior.AllowGet);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                db.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+    }
+}

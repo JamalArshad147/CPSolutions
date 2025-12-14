@@ -1,0 +1,287 @@
+﻿@model CPSolutions.Models.Bid
+
+<h2 class="text-center pt-3">Create New Bid</h2>
+
+<hr />
+
+<div class="container-fluid px-0">
+    <div class="row px-0 justify-content-between">
+        <div class="col-3 px-0">
+            @using (Ajax.BeginForm("Create", "Bids", new AjaxOptions()
+            {
+                OnSuccess = "fnSuccess",
+                OnFailure = "fnFailure",
+                HttpMethod = "POST",
+            }))
+            {
+                @Html.AntiForgeryToken()
+
+            <div class="form-horizontal m-0 p-0">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control", @id = "searchInput" } })
+                        @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BidAmount, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.BidAmount, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.BidAmount, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BidStatus, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.BidStatus, new SelectList(ViewBag.ListForBidStatus), htmlAttributes: new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.BidStatus, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DeliveryTime, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.DeliveryTime, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.DeliveryTime, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BidType, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <select id="templateDropdown" class="custom-select" name="BidType">
+                            <option value="Product" selected>Product</option>
+                            <option value="Service">Service</option>
+                        </select>
+
+                        @Html.ValidationMessageFor(model => model.BidType, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.BidDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.BidDescription, new { htmlAttributes = new { @class = "form-control"} })
+                        @Html.ValidationMessageFor(model => model.BidDescription, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <button id="SubBtn" onclick="spin()" type="submit" class="btn BlueBg">Create New</button>
+                        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn DarkBg" })
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <p id="Submitted"></p>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        <div class="col-9">
+            <div class="row">
+
+                <table id="Products_ServicesTable" class="table border bg-white">
+                    <thead>
+
+                    <tr class="bg-dark">
+                        <th>Name</th>
+                        <th>Price($)</th>
+                        <th>Description</th>
+                        <th>Username</th>
+                        <th>Phone</th>
+                        <th>Location</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    </tbody>
+                    
+                </table>
+
+            </div>
+            <hr />
+
+            <p class="text-center">
+                <button id="moreOffers" class="btn OrangeBg" >More Offers</button>
+            </p>
+
+            <hr />
+            <div class="row">
+                <table id="materialsTable" class="table border bg-white" style="display: none">
+                    <thead class="bg-dark">
+                        <tr>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>URL</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+
+
+        // Search input
+        $('#searchInput').on('input', function () {
+            var query = $(this).val().toLowerCase(); // Get the search query entered by the user
+            $('.Search').each(function () {
+                var username = $(this).find('.ProductName').text().toLowerCase(); // Get the username for each user row
+                if (username.includes(query)) {
+                    $(this).show(); // Display the user row if the username matches the search query
+                } else {
+                    $(this).hide(); // Hide the user row if the username does not match the search query
+                }
+            });
+        })
+
+        function loadPartialView(selectedTemplate) {
+            $.ajax({
+                url: '/Bids/GetProductsOrServices', // Endpoint to fetch partial view
+                type: 'POST',
+                data: { ListType: selectedTemplate }, // Pass selected template name
+                success: function (response) {
+                    var data = JSON.parse(response);
+                    console.log(data);
+
+                    // Clear existing table rows
+                    $('#Products_ServicesTable tbody').empty();
+
+                    // Iterate over each product in the JSON data and create a table row
+                    data.forEach(function (product) {
+                        var row = '<tr class="Search">' +
+                            '<td class="ProductName">' + product.Name + '</td>' +
+                            '<td>$' + product.Price + '</td>' +
+                            '<td>' + product.Description + '</td>' +
+                            '<td>' + product.Username + '</td>' +
+                            '<td>' + product.Phone + '</td>' +
+                            '<td>' + product.Location + '</td>' +
+                            '</tr>';
+                        $('#Products_ServicesTable tbody').append(row);
+                    });
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching template:', error);
+                }
+            });
+        }
+
+
+        // Trigger initial AJAX request on page load
+        loadPartialView($('#templateDropdown').val());
+
+        // Event listener for dropdown selection
+        $('#templateDropdown').change(function () {
+            var selectedTemplate = $(this).val();
+            if (selectedTemplate !== '') {
+                // Load partial view using AJAX when dropdown selection changes
+                loadPartialView(selectedTemplate);
+            } else {
+                // Clear the template container if no template is selected
+                $('#templateContainer').html('');
+            }
+        });
+    });
+
+    var previousSearch = "";
+
+    $(document).ready(function () {
+
+        $('#moreOffers').click(function (e) {
+            e.preventDefault();
+            var query = $('#searchInput').val();
+
+            if (query != "" && query != previousSearch) {
+                $.ajax({
+                    url: '@Url.Action("ApiPage", "Home")', // Replace with your actual API endpoint
+                    type: 'POST',
+                    data: { query: query },
+                    success: function (response) {
+                        // Handle JSON response
+                        var results = JSON.parse(response);
+
+                        // Update UI with search results
+                        $('#materialsTable tbody').empty(); // Clear existing entries
+
+                        $.each(results.results, function (index, result) {
+                            // Build table row string
+                            var row = '<tr>' +
+                                '<td>' + result.title + '</td>' +
+                                '<td>' + result.description + '</td>' +
+                                '<td><a href="' + result.url + '" target="_blank">Visit Website</a></td>' +
+                                '</tr>';
+
+                            // Append row to the table body
+                            $('#materialsTable tbody').append(row);
+                        });
+
+                        // Show the table after populating it with results
+                        $('#materialsTable').show();
+                        previousSearch = query;
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                        alert('An error occurred while fetching data.');
+                    }
+                });
+            } else {
+                alert("Description is Empty!");
+            }
+        });
+;
+
+    });
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $("#SubBtn").html(spinner);
+    }
+
+    function fnSuccess(data) {
+        $("#SubBtn").html("Create New");
+        $("#Submitted").removeClass().addClass("text-success btn");
+        clearInputFields();
+        $("#Submitted").html("New bid created successfully!");
+
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.log(data);
+    }
+
+    function fnFailure(error) {
+        $("#SubBtn").html("Create New");
+        $("#Submitted").removeClass().addClass("text-danger btn");
+        $("#Submitted").html("Submission Failure!");
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.error(error);
+    }
+
+    //////////// on update clear previous data from the input fields
+    function clearInputFields() {
+        // Select all input elements on the page
+        const inputFields = document.querySelectorAll('input');
+
+        // Loop through each input element and set its value to null
+        inputFields.forEach(input => {
+            input.value = null;
+        });
+    }
+
+</script>

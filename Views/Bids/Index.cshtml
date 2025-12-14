@@ -1,0 +1,141 @@
+﻿@model IEnumerable<CPSolutions.Models.Bid>
+
+<div class="row justify-content-between">
+    <div class="col p-0">
+        <div class="form-group m-3">
+            <input type="text" id="searchInput" placeholder="Search by Description..." class="w-75 form-control">
+        </div>
+    </div>
+    <div class="col p-3">
+        <h2 class="text-center"><i class="fa fa-gavel"></i> Bids</h2>
+    </div>
+    <div class="col">
+        <p class="text-right">
+            @{
+                string Role = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name).ToLower();
+            }
+            @if (Role != "supplier")
+            {
+                @Html.ActionLink("Create New", "Create", null, new { @class = "btn mt-3 BlueBg" })
+            }
+        </p>
+    </div>
+</div>
+
+
+
+<table class="table border">
+    <tr class="bg-dark">
+        <th>
+            @Html.DisplayNameFor(model => model.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BidAmount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BidStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeliveryTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BidType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BidDescription)
+        </th>
+
+        <th>
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr class="Search">
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                <span>$</span>@Html.DisplayFor(modelItem => item.BidAmount)
+            </td>
+            <td>
+                @{
+                    var bidStatus = Html.DisplayFor(modelItem => item.BidStatus).ToString().Trim();
+                    var color = bidStatus == "Closed" ? "bg-danger" : " bg-success";
+                }
+                <span class="@color p-1">@Html.DisplayFor(modelItem => item.BidStatus)</span>
+            </td>
+
+            <td>
+                @{
+                    var DeliveryTime = Html.DisplayFor(modelItem => item.DeliveryTime).ToString().Trim();
+                }
+                <span>@DeliveryTime days</span>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BidType)
+            </td>
+            <td class="BidDescription">
+                @Html.DisplayFor(modelItem => item.BidDescription)
+            </td>
+            <td>
+                @{
+                    string UserRole = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name).ToLower();
+                }
+
+                @if (UserRole == "supplier")
+                {
+
+                    <a href="/Bids/BidNow?id=@item.BidId" class="btn SubmitBidBtn OrangeBg mx-2">Submit Bid</a>
+                }
+                else if (UserRole == "admin" || UserRole == "employee")
+                {
+                    @Html.ActionLink("Edit", "Edit", new { id = item.BidId }, new { @class = "btn OrangeBg" })
+
+                    <a href="/Bids/Biddings/@item.BidId" class="btn btn-warning mx-2">Biddings</a>
+
+                    @Html.ActionLink("Delete", "Delete", new { id = item.BidId }, new { @class = "btn RedBg" })
+                }
+            </td>
+        </tr>
+    }
+
+</table>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        // Search input
+        $('#searchInput').on('input', function () {
+            var query = $(this).val().toLowerCase(); // Get the search query entered by the user
+            $('.Search').each(function () {
+                var description = $(this).find('.BidDescription').text().toLowerCase(); // Get the description for each bid
+                if (description.includes(query)) {
+                    $(this).show(); // Display the bid row if the description matches the search query
+                } else {
+                    $(this).hide(); // Hide the bid row if the description does not match the search query
+                }
+            });
+        });
+
+        // Function to disable all the submit button if bid status is "Closed"
+        $('.Search').each(function () {
+            var $bidStatusCell = $(this).find('td:eq(1)'); // Get the cell containing bid status
+            var bidStatus = $bidStatusCell.text().trim();
+            if (bidStatus === 'Closed') {
+                var $submitBid = $(this).find('.SubmitBidBtn');
+                $submitBid.addClass('disabled'); // Add disabled class to style button
+                $submitBid.attr('title', 'Bid is closed');
+            }
+        });
+
+
+        // Function to initialize tooltips
+        $('[data-toggle="tooltip"]').tooltip();
+
+    });
+
+
+</script>

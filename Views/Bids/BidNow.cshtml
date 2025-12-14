@@ -1,0 +1,141 @@
+﻿@model CPSolutions.Models.Bid
+
+<h2 class="text-center pt-3">Submit Bid</h2>
+<hr />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+
+<div class="form-horizontal">
+    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+    @Html.HiddenFor(model => model.BidId)
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Name, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-2">
+            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.BidAmount, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-2">
+            @Html.EditorFor(model => model.BidAmount, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.BidAmount, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.BidStatus, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-2">
+            @Html.EditorFor(model => model.BidStatus, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.BidStatus, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.BidType, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-2">
+            @Html.EditorFor(model => model.BidType, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.BidType, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.DeliveryTime, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-2">
+            @Html.EditorFor(model => model.DeliveryTime, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.DeliveryTime, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.BidDescription, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-2">
+            @Html.EditorFor(model => model.BidDescription, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.BidDescription, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col">
+            <input type="button" class="btn OrangeBg SubBtn" value="Submit Bid" onclick="spin();" />
+            <a href="/Bids/Index" class="btn DarkBg">Back</a>
+        </div>
+
+    </div>
+</div>
+}
+<div id="Submitted" class="m-0 p-0"></div>
+
+
+
+<script>
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $(".SubBtn").html(spinner);
+    }
+
+    $(document).ready(function () {
+
+        // Bid submit form
+        $(document).off('click', '.SubBtn').on('click', '.SubBtn', function () {
+            var button = $(this); // Define button variable here
+            button.prop('disabled', true);
+
+            var formData = $('form').serialize(); // Serialize the form data
+
+            $.ajax({
+                url: '/Bids/BidNow',
+                type: 'POST',
+                data: formData,
+                success: function (response) {
+
+                    BidSuccess(response);
+                },
+                error: function (xhr, status, error) {
+                    BidFailure(error);
+                },
+                complete: function () {
+                    // Re-enable the button after AJAX request completes
+                    button.prop('disabled', false);
+                }
+            });
+        });
+
+        function BidSuccess(data) {
+
+            if (data != null) {
+                $("#Submitted").removeClass().addClass("text-success");
+                $("#Submitted").html(data);
+                setTimeout(function () {
+                    $("#Submitted").html("");
+                }, 2000);
+            }
+
+            console.log(data);
+        }
+
+        function BidFailure(error) {
+            $(".SubBtn").html("Submit Bid");
+            $("#Submitted").removeClass().addClass("text-danger");
+            $("#Submitted").html("Failure!");
+            setTimeout(function () {
+
+                $("#Submitted").html("");
+            }, 2000);
+
+            console.log(error);
+        }
+
+    });
+
+
+    // Function to initialize tooltips
+    $('[data-toggle="tooltip"]').tooltip();
+
+</script>

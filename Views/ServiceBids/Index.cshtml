@@ -1,0 +1,201 @@
+﻿@model IEnumerable<CPSolutions.Models.ServiceBid>
+
+<div class="row justify-content-between">
+    <div class="col p-0">
+        <div class="form-group m-3">
+            <input type="text" id="searchInput" placeholder="Search by Description..." class="w-75 form-control">
+        </div>
+    </div>
+    <div class="col p-3">
+        <h2 class="text-center"><i class="fa fa-paper-plane"></i> ServiceBids</h2>
+    </div>
+    <div class="col">
+
+    </div>
+</div>
+
+@{
+    int UserId = CPSolutions.Models.LoginViewModel.GetUserId(User.Identity.Name);
+    string Role = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name).ToLower();
+    bool IsSupplier = Role == "supplier" ? true : false;
+}
+
+<input type="hidden" id="userId" value="@UserId" />
+
+<table class="table border">
+    <tr class="bg-dark">
+        <th>
+            @Html.DisplayNameFor(model => model.Bid.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.BidAmount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Bid.BidStatus)
+        </th>
+        @if (!IsSupplier)
+        {
+            <th>
+                <label>Supplier Name</label>
+            </th>
+            <th>
+                <label>User Status</label>
+            </th>
+        }
+        <th>
+            @Html.DisplayNameFor(model => model.DeliveryTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+        <th>
+
+            <div id="Submitted" class="m-0 p-0"></div>
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr class="Search">
+            <td>
+                @Html.DisplayFor(modelItem => item.Bid.Name)
+            </td>
+            <td>
+                @{
+                    var BidAmount = Html.DisplayFor(modelItem => item.BidAmount).ToString().Trim();
+                }
+                <span>$@BidAmount</span>
+            </td>
+            <td>
+                @{
+                    var bidStatus = Html.DisplayFor(modelItem => item.Bid.BidStatus).ToString().Trim();
+                    var color = bidStatus == "Closed" ? "bg-danger" : " bg-success";
+                }
+                <span class="@color p-1">@Html.DisplayFor(modelItem => item.Bid.BidStatus)</span>
+            </td>
+            @if (!IsSupplier)
+            {
+                <td>
+                    @Html.DisplayFor(modelItem => item.Users.Username)
+                </td>
+                <td>
+                    @{
+                        bidStatus = Html.DisplayFor(modelItem => item.Users.Status).ToString().Trim();
+                        color = bidStatus == "Deleted" ? "bg-danger" : " bg-success";
+                    }
+                    <span class="@color p-1">@Html.DisplayFor(modelItem => item.Users.Status)</span>
+                </td>
+            }
+            <td>
+                @Html.DisplayFor(modelItem => item.DeliveryTime)
+            </td>
+            <td class="Description">
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+
+            <td>
+                @{
+                    string UserRole = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name).ToLower();
+                }
+
+                @if (UserRole == "supplier")
+                {
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ServiceBidId }, new { @class = "btn OrangeBg" }) <span>|</span>
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ServiceBidId }, new { @class = "btn RedBg" })
+
+                }
+                else if (UserRole == "admin" || UserRole == "employee")
+                {
+                    <form class="bidForm">
+                        <input type="hidden" name="ServiceBidId" value="@item.ServiceBidId" />
+
+                        <input type="button" class="btn OrangeBg SubBtn" value="Accept" />
+                    </form>
+                }
+
+            </td>
+        </tr>
+    }
+
+</table>
+
+
+<script>
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $(".SubBtn").html(spinner);
+    }
+
+    $(document).ready(function () {
+
+        // Search input
+        $('#searchInput').on('input', function () {
+            var query = $(this).val().toLowerCase(); // Get the search query entered by the user
+            $('.Search').each(function () {
+                var username = $(this).find('.Description').text().toLowerCase(); // Get the username for each user row
+                if (username.includes(query)) {
+                    $(this).show(); // Display the user row if the username matches the search query
+                } else {
+                    $(this).hide(); // Hide the user row if the username does not match the search query
+                }
+            });
+        });
+
+        // Function to disable all the submit button if bid status is "Closed"
+        $('.Search').each(function () {
+            var bidStatus = $(this).find('td:eq(1)').text().trim(); // Adjust the index accordingly
+            if (bidStatus === 'Closed') {
+                var $submitBid = $(this).find('.SubBtn');
+                $submitBid.prop('disabled', true);
+                $submitBid.attr('title', 'Bid is closed');
+            }
+        });
+
+    });
+
+    // Bid submit form
+    $(document).on('click', '.SubBtn', function () {
+
+        let pBid = $(this).closest('form').find('input[name="ServiceBidId"]').val();
+        let Uid = $('#userId').val();
+
+        $.ajax({
+            url: '/ServiceBids/AcceptBid',
+            type: 'POST',
+            data: { ServiceBidId: pBid, userId: Uid },
+            success: function (response) {
+
+                fnSuccess(response);
+            },
+            error: function (error) {
+                fnFailure(error);
+            }
+        });
+    });
+    function fnSuccess(data) {
+
+        if (data != null) {
+            $("#Submitted").removeClass().addClass("text-success");
+            $("#Submitted").html("Accepted!");
+            setTimeout(function () {
+                $("#Submitted").html("");
+            }, 2000);
+        }
+
+        console.log(data);
+    }
+
+    function fnFailure(error) {
+        $("#SubBtn").html("Accept");
+        $("#Submitted").removeClass().addClass("text-danger");
+        $("#Submitted").html("Failed!");
+        setTimeout(function () {
+
+            $("#Submitted").html("");
+        }, 2000);
+
+        console.log(error);
+    }
+
+</script>

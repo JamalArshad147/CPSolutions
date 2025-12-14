@@ -1,0 +1,211 @@
+﻿@model CPSolutions.Models.ServiceContract
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .contract-container {
+        padding: 2rem;
+        border-radius: 10px;
+        background-color: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin: 2rem auto;
+    }
+
+    .contract-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        color: #343a40;
+    }
+
+    .party-info {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+        .party-info h4 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #343a40;
+        }
+
+    .contract-details {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+        color: #495057;
+    }
+
+    .price-details {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #343a40;
+        margin-bottom: 2rem;
+    }
+
+    .signature-section {
+        margin-top: 2rem;
+        display: flex;
+        justify-content: space-between;
+        color: #495057;
+    }
+
+    .signature {
+        flex: 1;
+        text-align: center;
+    }
+
+        .signature p {
+            margin-bottom: 0.5rem;
+        }
+
+    .btn-container {
+        text-align: center;
+        margin-top: 2rem;
+    }
+</style>
+
+@if (ViewBag.Dummy)
+{
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="contract-container">
+                    <h2 class="contract-title">Contract for Construction Services</h2>
+
+                    <div class="row party-info d-flex">
+                        <div class="col">
+                            <h4>Your Construction Company</h4>
+                            <p>[Your Company Name]</p>
+                            <p>[Your Company Address]</p>
+                        </div>
+                        <div class="col">
+                            <h4>Contractor</h4>
+                            <p>[Contractor Name]</p>
+                            <p>[Contractor Address]</p>
+                        </div>
+                    </div>
+
+                    <p class="contract-details">
+                        This contract is made and entered into on this [Date], by and between
+                        [Your Company Name], a construction company duly registered under the laws of [Your Country], with its
+                        registered
+                        office at [Your Company Address] (hereinafter referred to as the "Company"), and [Contractor Name],
+                        a construction contractor incorporated under the laws of [Contractor Country], with its registered office at
+                        [Contractor Address] (hereinafter referred to as the "Contractor").
+                    </p>
+
+                    <p class="contract-details">
+                        WHEREAS, the Company desires to engage the Contractor for the construction of
+                        [Project Name],
+                        located at [Project Location], and the Contractor agrees to provide construction services to the Company
+                        on the terms and conditions hereinafter set forth.
+                    </p>
+
+                    <div class="price-details">Price: [Enter Price Details]</div>
+
+                    <p class="contract-details">Additional Terms:</p>
+                    <ul class="contract-details">
+                        <li>
+                            The Contractor shall commence construction on [Start Date] and complete all works by [Completion Date].
+                        </li>
+                        <li>The Company shall provide access to the construction site and necessary permits and approvals.</li>
+                        <li>All construction materials used shall meet industry standards and be approved by the Company.</li>
+                        <li>The Contractor shall be responsible for site cleanup and removal of construction debris.</li>
+                        <!-- Add more terms here -->
+                    </ul>
+
+                    <div class="signature-section">
+                        <div class="signature">
+                            <p>Authorized Representative of Your Construction Company (Print Name)</p>
+                            <p>Date: [Date]</p>
+                        </div>
+                        <div class="signature">
+                            <p>Authorized Representative of Contractor (Print Name)</p>
+                            <p>Date: [Date]</p>
+                        </div>
+                    </div>
+                    <div class="btn-container">
+                        <button type="button" class="btn btn-primary btn-lg">Sign Contract</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+
+
+    <div class="container pt-5">
+        <div class="row">
+            <div class="col">
+                <div class="card2">
+
+
+                    <div class="contract-container">
+                        <h2 class="contract-title">Contract for Supply of Goods and Services</h2>
+
+                        <table class="contract-details2 table border">
+                            <tbody>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Users.Username)</th>
+                                    <td class="border-left">@Html.DisplayFor(model => model.Users.Username)</td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Users1.Username)</th>
+                                    <td class="border-left">@Html.DisplayFor(model => model.Users1.Username)</td>
+                                </tr>
+
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.ContractDetails)</th>
+                                    <td class="border-left">@Html.DisplayFor(model => model.ContractDetails)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p class="contract-details">
+                            This contract is made between
+                            CPSolutions, a construction company duly registered under the laws of Pakistan, with its
+                            registered
+                            office at 125 Gulberg, Lahore (hereinafter referred to as the "Company"), and @Html.DisplayFor(model => model.Users.Username),
+                            a construction contractor incorporated under the laws of Paistan, with its registered office at
+                            829 Raiwand Road, Lahore (hereinafter referred to as the "Contractor").
+                        </p>
+
+                        <p class="contract-details">
+                            WHEREAS, the Company desires to engage the Contractor for the construction,
+                            located at Lahore, and the Contractor agrees to provide construction services to the Company
+                            on the terms and conditions hereinafter set forth.
+                        </p>
+
+                        <div class="row justify-content-">
+                            <div class="col">
+                                <div class="price-details">Price: @Html.DisplayFor(model => model.Price)</div>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            @if (CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name) == "Supplier")
+                            {
+                                <a href="/ServiceContracts/ContractAccepted/@Model.ContractId" class="btn BlueBg">Accept & Start Contract! </a>
+
+                            }
+                            <a href="/ServiceContracts/Index" class="btn DarkBg">Back</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+

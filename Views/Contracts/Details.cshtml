@@ -1,0 +1,108 @@
+﻿@model CPSolutions.Models.Contract
+
+<style>
+    body2 {
+        background-color: #fff;
+        /* White background */
+        font-family: Arial, sans-serif;
+        display: flex;
+        /* Center the card vertically */
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        /* Set minimum height for full viewport */
+    }
+
+    .card2 {
+        background-color: rgba(255, 255, 255, 0.8);
+        /* Semi-transparent white */
+        backdrop-filter: blur(10px);
+        /* Stronger blur for glassmorphism */
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+        /* Increased shadow size */
+        padding: 3rem;
+        border-radius: 10px;
+        /* Rounded corners */
+        min-width: 800px;
+        color: #333;
+        /* Darker text color for contrast */
+    }
+
+    .contract-details2 {
+        margin-bottom: 1.5rem;
+    }
+
+        .contract-details2 th,
+        .contract-details2 td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .contract-details2 th {
+            text-align: left;
+            font-weight: bold;
+            width: 150px;
+            /* Set fixed width for labels */
+        }
+
+    #acceptButton2 {
+        background-color: #388e3c;
+        /* Green color */
+        border-color: #388e3c;
+        color: white;
+        padding: 1rem 2rem;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        /* Indicate clickable button */
+        transition: background-color 0.3s ease;
+        /* Add hover effect */
+    }
+
+        #acceptButton2:hover {
+            background-color: #2e7d32;
+            /* Darken green on hover */
+        }
+</style>
+
+
+<div class="container-fluid pt-5">
+    <div class="row justify-content-center">
+        <div class="col-8">
+            <div class="card2">
+                <h1>Contract</h1>
+                <table class="contract-details2 table table-borderless">
+                    <tbody>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Users.Username)</th>
+                            <td>@Html.DisplayFor(model => model.Users.Username)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Users1.Username)</th>
+                            <td>@Html.DisplayFor(model => model.Users1.Username)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.ProductBid.Bid.BidType)</th>
+                            <td>@Html.DisplayFor(model => model.ProductBid.Bid.BidType)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.ProductBid.DeliveryTime)</th>
+                            <td>@Html.DisplayFor(model => model.ProductBid.DeliveryTime)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.Price)</th>
+                            <td>@Html.DisplayFor(model => model.Price)</td>
+                        </tr>
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.ContractDetails)</th>
+                            <td>@Html.DisplayFor(model => model.ContractDetails)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="text-end">
+                    <a href="/Contracts/ContractAccepted/@Model.ContractId">Accept</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

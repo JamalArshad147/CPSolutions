@@ -1,0 +1,123 @@
+﻿@model IEnumerable<CPSolutions.Models.Invoice>
+
+@{
+    string UserRole = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name);
+}
+
+<div class="row justify-content-between">
+    <div class="col p-0">
+        <div class="form-group m-3">
+            <input type="text" id="searchInput" placeholder="Search by Description..." class="w-75 form-control">
+        </div>
+    </div>
+    <div class="col p-3">
+        <h2 class="text-center"><i class="fa-solid fa-receipt"></i> Invoices</h2>
+    </div>
+    <div class="col">
+        <p class="text-right">
+
+        </p>
+    </div>
+</div>
+
+<table class="table border">
+    <tr class="bg-dark">
+        <th>
+            @Html.DisplayNameFor(model => model.Contract.Price)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Contract.Status)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Contract.ContractDetails)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CreatedAt)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Status)
+        </th>
+        <th><p id="Submitted" class="d-inline text-white"></p></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr class="Search">
+            <td>
+                <span>$</span>@Html.DisplayFor(modelItem => item.Contract.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Contract.Status)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Contract.ContractDetails)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreatedAt)
+            </td>
+            <td class="BidDescription">
+                @Html.DisplayFor(modelItem => item.Status)
+            </td>
+            <td class="border-left">
+
+                @if (UserRole == "Supplier")
+                {
+                    if (item.Status == "Pending")
+                    {
+                        @Html.ActionLink("Delete", "Delete", new { id = item.Id }, new { @class = "btn RedBg" })
+                    }
+                    else if (item.Status == "Payment Recieved")
+                    {
+                        <label class="bg-primary p-1">Deal Closed!</label>
+                    }
+                    else if (item.Status == "Payment Sent")
+                    {
+                        @Html.ActionLink("Payment Recieved", "PaymentRecieved", new { id = item.Id }, new { @class = "btn OrangeBg" })
+                    }
+                }
+                else
+                {
+                    if (UserRole == "Employee" || UserRole == "Admin")
+                    {
+                        if (item.Status != "Payment Recieved")
+                        {
+                            <a href="/Invoices/DownloadInvoice/@item.Id" class="btn btn-warning">Download Invoice</a>
+                            if (item.Status != "Payment Sent")
+                            {
+
+                                @Html.ActionLink("Payment Sent", "PaymentSent", new { id = item.Id }, new { @class = "btn OrangeBg" })
+                            }
+                        }
+                        else
+                        {
+                            <a href="/Invoices/DownloadInvoice/@item.Id" class="btn btn-warning mr-5">Download Invoice</a>
+                            <label class="bg-primary p-1">Deal Closed!</label>
+                        }
+                    }
+                }
+
+            </td>
+        </tr>
+    }
+</table>
+
+
+
+<script>
+    $(document).ready(function () {
+
+        // Search input
+        $('#searchInput').on('input', function () {
+            var query = $(this).val().toLowerCase(); // Get the search query entered by the user
+            $('.Search').each(function () {
+                var description = $(this).find('.BidDescription').text().toLowerCase(); // Get the description for each bid
+                if (description.includes(query)) {
+                    $(this).show(); // Display the bid row if the description matches the search query
+                } else {
+                    $(this).hide(); // Hide the bid row if the description does not match the search query
+                }
+            });
+        });
+
+    });
+</script>

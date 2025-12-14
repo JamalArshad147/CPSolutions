@@ -1,0 +1,83 @@
+﻿.DarkBg {
+    background-color: #343A40; /*dark*/
+    color: #C2C7D0; /*white*/
+    transition: 0.3s ease-in-out;
+}
+
+    .DarkBg:hover {
+        background-color: white;
+        color: #343A40;
+        border: 1px solid #343A40;
+    }
+
+.LightBg {
+    background-color: white;
+    color: #343A40;
+    transition: 0.3s ease-in-out;
+}
+
+.LightBg:hover {
+    background-color: #343A40;
+    color: white;
+    border: 1px solid white;
+}
+
+.YelloBg {
+    background-color: #e2b900;
+    color: white;
+    transition: 0.3s ease-in-out;
+}
+
+.YelloBg:hover {
+    background-color: #857701;
+    color: white;
+    border: 1px solid white;
+}
+
+.OrangeBg {
+    background-color: #ff7300;
+    color: white;
+        transition: 0.3s ease-in-out;
+}
+
+    .OrangeBg:hover {
+        background-color: #cc5c00;
+        color: white;
+        border: 1px solid white;
+    }
+
+.BlueBg {
+    background-color: #6200ff;
+    color: white;
+        transition: 0.3s ease-in-out;
+}
+
+    .BlueBg:hover {
+        background-color: #4802a3;
+        color: white;
+        border: 1px solid white;
+    }
+
+.RedBg {
+    background-color: #ff2b3d;
+    color: white;
+        transition: 0.3s ease-in-out;
+}
+
+    .RedBg:hover {
+        background-color: #ad1f2b;
+        color: white;
+        border: 1px solid white;
+    }
+
+.GreenBg {
+    background-color: green !important;
+    color: white !important;
+    transition: 0.3s ease-in-out;
+}
+
+        .GreenBg:hover {
+            background-color: rgb(0, 88, 0) !important;
+            color: white !important;
+            border: 1px solid white;
+        }

@@ -1,0 +1,94 @@
+﻿@model CPSolutions.Models.ServiceBid
+
+<h2 class="text-center pt-3">Delete ServiceBid</h2>
+<hr />
+<h3>Are you sure you want to delete this?</h3>
+<div>
+
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.BidAmount)
+        </dt> 
+
+        <dd>
+            @Html.DisplayFor(model => model.BidAmount)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BidStatus)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BidStatus)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DeliveryTime)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DeliveryTime)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+
+    </dl>
+
+    @using (Ajax.BeginForm("Delete", "ServiceBids", new AjaxOptions()
+    {
+        OnSuccess = "nSuccess",
+        OnFailure = "nFailure",
+        HttpMethod = "POST",
+    }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <button id="SubBtn" type="submit" class="btn RedBg">Delete</button>
+            @Html.ActionLink("Back to List", "Index", new { id = Model.Users.UserId }, new { @class = "btn DarkBg" })
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <p id="Submitted"></p>
+            </div>
+        </div>
+    }
+</div>
+
+
+<script>
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $("#SubBtn").html(spinner);
+    }
+
+    function nSuccess(data) {
+        $("#SubBtn").html("Delete");
+        $("#Submitted").removeClass().addClass("text-success btn");
+        $("#Submitted").html("Deleted Successfully!");
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.log(data);
+    }
+
+    function nFailure(error) {
+        $("#SubBtn").html("Delete");
+        $("#Submitted").removeClass().addClass("text-danger btn");
+        $("#Submitted").html("Submission Failure!");
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.error(error);
+    }
+
+
+</script>
+

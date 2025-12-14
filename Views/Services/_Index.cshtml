@@ -1,0 +1,158 @@
+﻿@model IEnumerable<CPSolutions.Models.Service>
+
+@{
+    int UserId = CPSolutions.Models.LoginViewModel.GetUserId(User.Identity.Name);
+    string Role = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name);
+}
+
+<div class="row justify-content-between">
+    <div class="col p-0">
+        <div class="form-group m-3">
+            <input type="text" id="searchInput" placeholder="Search by Service Name..." class="w-75 form-control">
+        </div>
+    </div>
+    <div class="col p-3">
+        <h2 class="text-center"><i class="fa-solid fa-helmet-safety"></i> Services</h2>
+    </div>
+    <div class="col">
+        <p class="text-right">
+            @if (Role == "Supplier" || Role == "Admin")
+            {
+                @Html.ActionLink("Create New", "Create", null, new { @class = "btn mt-3 BlueBg" })
+            }
+        </p>
+    </div>
+</div>
+
+<table class="table border">
+    <tr class="bg-dark">
+        <th>
+            @Html.DisplayNameFor(model => model.ServiceName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Price)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Users.Username)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Users.Phone)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Users.Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Users.Location)
+        </th>
+        <th><span id="Submitted"></span></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr class="Search">
+            <td class="ServiceName">
+                @Html.DisplayFor(modelItem => item.ServiceName)
+            </td>
+            <td>
+                <span>$</span>@Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Users.Username)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Users.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Users.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Users.Location)
+            </td>
+            <td class="d-flex">
+                @if (Role == "Supplier" || Role == "Admin")
+                {
+                    if (Role == "Admin")
+                    {
+                        <form class="ServiceContract">
+                            <input type="hidden" name="ServiceId" value="@item.ServiceId" />
+                            <input class="btn YelloBg" type="submit" value="Send Contract" />
+                        </form>
+                    }
+
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ServiceId }, new { @class = "btn OrangeBg  ml-2" })
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ServiceId }, new { @class = "btn RedBg ml-2" })
+                }
+                else if (Role == "Employee")
+                {
+
+                    <form class="ServiceContract">
+                        <input type="hidden" name="ServiceId" value="@item.ServiceId" />
+                        <input class="btn YelloBg" type="submit" value="Send Contract" />
+                    </form>
+
+                }
+            </td>
+        </tr>
+    }
+
+</table>
+
+<script>
+
+    $(document).ready(function () {
+
+        $('.ServiceContract').submit(function (event) {
+            event.preventDefault(); // Prevent the form from submitting normally 
+            // Get the clicked button's closest form element
+            let form = $(this).closest('.ServiceContract');
+
+            // Find the ProductId input within the closest form
+            let pId = form.find('input[name="ServiceId"]').val();
+
+            $.ajax({
+                url: '/Services/SendContract',
+                type: 'POST',
+                data: { serviceId: pId },
+                success: function (data) {
+                    $("#Submitted").removeClass().addClass("text-success btn");
+                    $("#Submitted").html(data);
+                    setTimeout(function () {
+                        $("#Submitted").html("");
+                    }, 2000);
+                    console.log(data);
+                },
+                error: function (xhr, status, error) {
+                    $("#Submitted").removeClass().addClass("text-danger btn");
+                    $("#Submitted").html("Submission Failure!");
+                    setTimeout(function () {
+                        $("#Submitted").html("");
+                    }, 2000);
+                    console.log(error);
+                }
+            });
+        });
+
+
+        // Search input
+        $('#searchInput').on('input', function () {
+            var query = $(this).val().toLowerCase(); // Get the search query entered by the user
+            $('.Search').each(function () {
+                var username = $(this).find('.ServiceName').text().toLowerCase(); // Get the username for each user row
+                if (username.includes(query)) {
+                    $(this).show(); // Display the user row if the username matches the search query
+
+                } else {
+                    $(this).hide(); // Hide the user row if the username does not match the search query
+                }
+            });
+        });
+
+    });
+
+</script>

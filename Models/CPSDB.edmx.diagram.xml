@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="63691276587a4eacabee077c7968e9dd" Name="Diagram1" ZoomLevel="88">
+        <EntityTypeShape EntityType="CPSDBModel.Service" Width="1.5" PointX="14.5" PointY="4.75" IsExpanded="true" FillColor="192, 0, 192" />
+        <EntityTypeShape EntityType="CPSDBModel.Users" Width="1.5" PointX="12.125" PointY="7.125" IsExpanded="true" FillColor="255, 128, 0" />
+        <AssociationConnector Association="CPSDBModel.FK_Service_Supplier" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="CPSDBModel.Invoice" Width="1.5" PointX="9.625" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CPSDBModel.Bid" Width="1.5" PointX="12.125" PointY="3.875" IsExpanded="true" />
+        <AssociationConnector Association="CPSDBModel.FK_Bid_User" />
+        <EntityTypeShape EntityType="CPSDBModel.Product" Width="1.5" PointX="9.75" PointY="4.625" IsExpanded="true" />
+        <AssociationConnector Association="CPSDBModel.FK_Product_Supplier" />
+        <EntityTypeShape EntityType="CPSDBModel.ContractTemplates" Width="1.5" PointX="11.25" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="CPSDBModel.ProductBid" Width="1.5" PointX="9.625" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CPSDBModel.ServiceBid" Width="1.5" PointX="14.5" PointY="7.375" IsExpanded="true" FillColor="192, 0, 192" />
+        <AssociationConnector Association="CPSDBModel.FK_ProductBid_Bid" />
+        <AssociationConnector Association="CPSDBModel.FK_ServiceBid_Bid" />
+        <AssociationConnector Association="CPSDBModel.FK_ProductBid_Supplier" />
+        <AssociationConnector Association="CPSDBModel.FK_ServiceBid_Supplier" />
+        <EntityTypeShape EntityType="CPSDBModel.Contract" Width="1.5" PointX="7.625" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CPSDBModel.UserBids" Width="1.5" PointX="7.75" PointY="4.25" IsExpanded="true" />
+        <AssociationConnector Association="CPSDBModel.FK_UserBids_ProductBid" />
+        <AssociationConnector Association="CPSDBModel.FK_Contract_ProductBid" />
+        <AssociationConnector Association="CPSDBModel.FK_Contract_Supplier" />
+        <AssociationConnector Association="CPSDBModel.FK_Contract_User" />
+        <AssociationConnector Association="CPSDBModel.FK_Invoice_Contract" />
+        <AssociationConnector Association="CPSDBModel.FK_UserBids_Users" />
+        <EntityTypeShape EntityType="CPSDBModel.AcceptedBids" Width="1.5" PointX="7.75" PointY="7.625" IsExpanded="true" />
+        <AssociationConnector Association="CPSDBModel.FK_EmployeeId_Users" />
+        <AssociationConnector Association="CPSDBModel.FK_ProductBidId_ProductBid" />
+        <AssociationConnector Association="CPSDBModel.FK_SupplierId_Users" />
+        <EntityTypeShape EntityType="CPSDBModel.ServiceAcceptedBids" Width="1.5" PointX="16.5" PointY="7.375" IsExpanded="true" FillColor="192, 0, 192" />
+        <EntityTypeShape EntityType="CPSDBModel.ServiceContract" Width="1.5" PointX="16.5" PointY="9.875" IsExpanded="true" FillColor="192, 0, 192" />
+        <EntityTypeShape EntityType="CPSDBModel.ServiceUserBids" Width="1.5" PointX="16.5" PointY="4.375" IsExpanded="true" FillColor="192, 0, 192" />
+        <AssociationConnector Association="CPSDBModel.FK_UserBids_ServiceBidId" />
+        <AssociationConnector Association="CPSDBModel.FK_Employee_Users" />
+        <AssociationConnector Association="CPSDBModel.FK_ServiceBidId_ServiceBid" />
+        <AssociationConnector Association="CPSDBModel.FK_Supplier_Users" />
+        <AssociationConnector Association="CPSDBModel.FK_Contract_ServiceBid" />
+        <AssociationConnector Association="CPSDBModel.FK_Contract_SupplierId" />
+        <AssociationConnector Association="CPSDBModel.FK_Contract_UserId" />
+        <AssociationConnector Association="CPSDBModel.FK_UserBids_UsersId" />
+        <EntityTypeShape EntityType="CPSDBModel.ServiceInvoice" Width="1.5" PointX="14.5" PointY="10.125" IsExpanded="true" FillColor="192, 0, 192" />
+        <AssociationConnector Association="CPSDBModel.FK_Invoice_ServiceContract" />
+        <EntityTypeShape EntityType="CPSDBModel.ServiceContractTemplates" Width="1.5" PointX="12.875" PointY="11" IsExpanded="true" FillColor="MediumOrchid" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,213 @@
+﻿
+@model IEnumerable<CPSolutions.Models.ServiceBid>
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+
+<style>
+    .recommended {
+        background-color: #4cff00; /* Light blue background for the recommended row */
+    }
+
+        .recommended .recommended-tag {
+            background-color: #ffcc00; /* Yellow background for the recommended tag */
+            color: #000; /* Black text color for the recommended tag */
+            font-weight: bold; /* Bold font weight for the recommended tag */
+            padding: 2px 5px; /* Adjust padding as needed */
+            border-radius: 5px; /* Rounded corners for the recommended tag */
+        }
+</style>
+
+@{
+    string UserRole = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name).ToLower();
+    bool first = true;
+    CPSolutions.Models.Users user = null;
+}
+
+<h4 class="pt-3 d-inline-block"><a href="/Bids/Index" class="mr-2 btn DarkBg"> Back </a> Total Biddings  </h4>
+<span class="pt-3 d-inline-block" id="Submitted"></span>
+
+
+<hr />
+
+<table id="tableid" class="table mt-3">
+    <tr class="bg-dark">
+        <th>
+            @Html.DisplayNameFor(model => model.Bid.Name)
+        </th>
+        <th>
+            <span>$</span>@Html.DisplayNameFor(model => model.BidAmount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Bid.BidStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeliveryTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Users.Username)
+        </th>
+        <th>
+
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        if (first)
+        {
+            user = item.Users;
+        }
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Bid.Name)
+            </td>
+            <td>
+                <span>$</span>@Html.DisplayFor(modelItem => item.BidAmount)
+            </td>
+            <td>
+                @{
+                    var color = (Html.DisplayFor(modelItem => item.Bid.BidStatus).ToString().Trim()) == "Closed" ? "bg-danger" : " bg-success";
+                }
+                <span class="@color p-1">@Html.DisplayFor(modelItem => item.Bid.BidStatus)</span>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DeliveryTime)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Users.Username)
+            </td>
+            <td>
+                @if (UserRole == "supplier")
+                {
+                    @Html.ActionLink("Edit", "Edit", new { id = item.ServiceBidId }, new { @class = "btn OrangeBg" }) <span>|</span>
+                    @Html.ActionLink("Delete", "Delete", new { id = item.ServiceBidId }, new { @class = "btn RedBg" })
+
+                }
+                else if (UserRole == "admin" || UserRole == "employee")
+                {
+                    <form class="bidForm">
+                        <input type="hidden" name="productBidId" value="@item.ServiceBidId" />
+
+                        <input type="button" class="btn OrangeBg SubBtn" value="Accept" />
+                    </form>
+                }
+            </td>
+            @{first = false;}
+        </tr>
+    }
+</table>
+
+<hr />
+
+@if (user != null)
+{
+    <table class="table border">
+        <tr>
+            <td>
+                @if (user.Gender.ToLower() == "male")
+                {
+                    <img src="~/FrontEnd/dist/img/avatar5.png" class="img-circle elevation-2" width="30" height="30" alt="User Image">
+                }
+                else if (user.Gender.ToLower() == "female")
+                {
+                    <img src="~/FrontEnd/dist/img/avatar2.png" class="img-circle elevation-2" width="30" height="30" alt="User Image">
+                }
+            </td>
+            <td>
+                @{
+                    var Color = (Html.DisplayFor(modelItem => user.Status).ToString().Trim()) == "Deleted" ? "bg-danger" : " bg-success";
+                }
+                <span class="@Color p-1">@Html.DisplayFor(modelItem => user.Status)</span>
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => user.Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => user.Username)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => user.Password)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => user.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => user.Role)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => user.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => user.Location)
+            </td>
+            <td>
+                <p class="bg-primary d-inline p-1">Recommended!</p>
+            </td>
+        </tr>
+    </table>
+}
+
+
+<script>
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $(".SubBtn").html(spinner);
+    }
+
+    // Bid submit form
+    $(document).on('click', '.SubBtn', function () {
+
+        let pBid = $(this).closest('form').find('input[name="productBidId"]').val();
+
+        $.ajax({
+            url: '/ServiceBids/AcceptBid',
+            type: 'POST',
+            data: { serviceBidId: pBid },
+            success: function (response) {
+
+                fnSuccess(response);
+            },
+            error: function (error) {
+                fnFailure(error);
+            }
+        });
+    });
+
+    function fnSuccess(data) {
+
+        if (data != null) {
+            $("#Submitted").removeClass().addClass("text-success");
+            $("#Submitted").html(data);
+            setTimeout(function () {
+                $("#Submitted").html("");
+            }, 2000);
+        }
+
+        console.log(data);
+    }
+
+    function fnFailure(error) {
+        $("#SubBtn").html("Accept");
+        $("#Submitted").removeClass().addClass("text-danger");
+        $("#Submitted").html(errpr);
+        setTimeout(function () {
+
+            $("#Submitted").html("");
+        }, 2000);
+
+        console.log(error);
+    }
+
+
+    // Function to initialize tooltips
+    $('[data-toggle="tooltip"]').tooltip();
+
+</script>

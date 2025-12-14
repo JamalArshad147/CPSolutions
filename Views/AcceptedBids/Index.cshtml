@@ -1,0 +1,131 @@
+﻿@model IEnumerable<CPSolutions.Models.AcceptedBids>
+
+<div class="row justify-content-between">
+    <div class="col p-0">
+    </div>
+    <div class="col p-3">
+        <h2 class="text-center"><i class="fa fa-check-square"></i> Accepted Bids</h2>
+    </div>
+    <div class="col">
+
+    </div>
+</div>
+
+<table class="table border">
+    <tr class="bg-dark">
+
+        <th>
+            @Html.DisplayNameFor(model => model.Users1.Username)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Users1.Phone)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.AcceptDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductBid.BidStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductBid.Bid.Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductBid.BidAmount)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductBid.DeliveryTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductBid.Description)
+        </th>
+        <th class="p-0">
+            <span id="Submitted"></span>
+        </th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Users1.Username)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Users1.Phone)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.AcceptDate)
+            </td>
+            <td>
+                @{
+                    var bidStatus = Html.DisplayFor(modelItem => item.ProductBid.BidStatus).ToString().Trim();
+                    var color = bidStatus == "Closed" ? "bg-danger" : " bg-success";
+                }
+                <span class="@color p-1">@Html.DisplayFor(modelItem => item.ProductBid.BidStatus)</span>
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ProductBid.Bid.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ProductBid.BidAmount)
+
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ProductBid.DeliveryTime)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ProductBid.Description)
+            </td>
+
+            <td>
+
+                @using (Ajax.BeginForm("Create", "Contracts", new { id = item.Id }, new AjaxOptions()
+                {
+                    OnSuccess = "fnSuccess",
+                    OnFailure = "fnFailure",
+                    HttpMethod = "POST",
+                }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-actions no-color">
+                        <button id="SubBtn" type="submit" class="btn OrangeBg">Send Contract</button>
+                        @Html.ActionLink("Delete", "Delete", new { id = item.Id }, new { @class = "btn RedBg ml-2" })
+                    </div>
+
+                }
+            </td>
+        </tr>
+    }
+
+</table>
+
+
+<script>
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $("#SubBtn").html(spinner);
+    }
+
+    function fnSuccess(data) {
+        $("#SubBtn").html("Send Contract");
+        $("#Submitted").removeClass().addClass("text-success btn");
+        $("#Submitted").html(data);
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 1000);
+        console.log(data);
+    }
+
+    function fnFailure(error) {
+        $("#SubBtn").html("Send Contract");
+        $("#Submitted").removeClass().addClass("text-danger btn");
+        $("#Submitted").html("Submission Failure!");
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 1000);
+        console.error(error);
+    }
+
+
+</script>

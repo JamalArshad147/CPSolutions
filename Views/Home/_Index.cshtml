@@ -1,0 +1,189 @@
+﻿@{
+string Role = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name);
+}
+
+
+<div class="container-fluid bg-white">
+    <div class="row">
+        <div class="col p-0">
+
+            <div class="bd-example">
+                <div id="carouselExampleCaptions" class="carousel slide" data-ride="carousel" data-interval="3000">
+                    <ol class="carousel-indicators">
+                        <li data-target="#carouselExampleCaptions" data-slide-to="0" class="active"></li>
+                        <li data-target="#carouselExampleCaptions" data-slide-to="1"></li>
+                    </ol>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="~/Banner2.jpg" class="d-block w-100" alt="..." style="height: 650px;">
+                            <div class="carousel-caption d-none d-md-block">
+                            </div>
+                        </div>
+
+                        <div class="carousel-item" style="height: 650px">
+                            <img src="~/Banner4.jpg" class="d-block w-100" alt="...">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h3 style="margin-bottom: 45%; background-color: #343a403d; "
+                                    class="d-inline-block p-2">
+                                    Get your
+                                    project finished on time!
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="row pl-2 pt-5 mt-5 justify-content-center">
+
+        <div class="col-7 text-center pl-5 mt-3">
+            <h2>Construction Procurement System</h2>
+            <p>
+                The Construction Procurement System (CPS) is a groundbreaking platform meticulously crafted to modernize
+                and refine procurement processes within the construction sector. By seamlessly integrating cutting-edge
+                technologies and user-friendly interfaces, CPS redefines project management paradigms, spanning the
+                entire spectrum from material procurement to contract allocation. Its array of features not only boosts
+                operational efficiency, transparency, and collaboration but also empowers stakeholders with actionable
+                insights to navigate complexities, mitigate potential risks, and steer projects towards resounding
+                success. From automated bid management to real-time monitoring of resource allocation and expenditures,
+                CPS delivers a comprehensive suite of tools adept at meeting the ever-evolving demands of construction
+                projects, ensuring punctual delivery, cost optimization, and unwavering quality outcomes.
+            </p>
+        </div>
+        <div class="col-3 mt-0 pt-0">
+
+            <script src='https://unpkg.com/&#64;dotlottie/player-component@latest/dist/dotlottie-player.mjs'
+                type="module"></script>
+
+            <dotlottie-player src="/2_animation.json" background="transparent" speed="1.5"
+                style="width: 400px; height: 400px;" loop autoplay></dotlottie-player>
+        </div>
+
+    </div>
+
+    @if (Role == "Admin")
+    {
+
+    <hr />
+
+    <div class="row p2-2 py-5 mt-5 justify-content-between">
+        <div class="col-7 ml-5 pl-5">
+            <h3 class="text-center py-2">System Statistics</h3>
+            <canvas class="border" id="myChart"></canvas>
+        </div>
+        <div class="col-3 pr-5 mr-5">
+            <h3 class="text-center py-2 mb-2">Contracts Statistics</h3>
+            <canvas id="MyDoughnut"></canvas>
+        </div>
+    </div>
+    }
+
+    <hr />
+
+    <div class="row pl-2 pt-5 mt-5 justify-content-center">
+        <div class="col-3 mr-4">
+            <dotlottie-player src="/1_animation.json" background="transparent" speed="1.5"
+                style="width: 400px; height: 500px;" loop autoplay></dotlottie-player>
+        </div>
+        <div class="col-7 ml-4">
+            <h3 class="text-center">Transforming Construction Procurement</h3>
+            <ol>
+                <li>
+                    <b>Innovative Platform:</b> CPS is described as an innovative platform, indicating that it
+                    employs cutting-edge
+                    solutions to address challenges in the procurement processes within the construction industry.
+                </li>
+                <li>
+                    <b>Streamlining Procurement Processes:</b> The primary objective of CPS is to streamline and
+                    optimize
+                    procurement processes. This implies that it aims to make the process of acquiring materials,
+                    services, and other
+                    resources more efficient and effective.
+                </li>
+                <li>
+                    <b>
+                        Integration of Advanced Technologies:
+                    </b> CPS integrates advanced technologies into its platform. This could include automation,
+                    artificial
+                    intelligence, data analytics, and other digital tools to enhance various aspects of procurement
+                    management.
+
+                </li>
+                <li>
+                    <b>Intuitive Interfaces:</b> The use of intuitive interfaces suggests that CPS is user-friendly
+                    and easy to
+                    navigate. This is important for ensuring that stakeholders, including construction professionals
+                    and suppliers,
+                    can interact with the platform seamlessly.
+                </li>
+                <li>
+                    <b>Revolutionizing Construction Project Management:</b> CPS aims to revolutionize the way
+                    construction projects
+                    are managed. This indicates a significant departure from traditional methods, potentially
+                    offering new
+                    approaches and solutions to common project management challenges.
+                </li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-center mt-3" style="background-color: #343A40; color: white;">
+            <p class="mb-0 pt-2 pb-0">&copy; 2024 CPSolutions, All Rights Reserved.</p>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+    $(function ()
+    {
+
+        const colors = ['#f08080', '#a0a0e0', '#ffff00', '#80c000', '#c080c0', '#8080ff', '#8570ff'];
+
+        new Chart($('#myChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Employee', 'Open Bids', 'Accepted Bids', 'Suppliers', 'Offered Products', 'Offered Services', 'Invoices'],
+                datasets: [{
+                    label: '',
+                    data: [@ViewBag.EmployeeCount, @ViewBag.OpenBidsCount, @ViewBag.AcceptedBidsCount, @ViewBag.SuppliersCount, @ViewBag.Product, @ViewBag.Service, @ViewBag.Invoice],
+                    borderWidth: 1,
+                    backgroundColor: colors  // Change this color to your desired background color
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                },
+            }
+        });
+
+
+
+        // Doughnut chart
+        new Chart($('#MyDoughnut'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Pending', 'Active', 'Finished'],
+                datasets: [{
+                    label: '',
+                    data: [@ViewBag.PendingContract, @ViewBag.ActiveContract, @ViewBag.FinishedContract],
+                    backgroundColor: ['lightBlue', 'lightPurple', 'lightGreen'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {} // Add your desired options here
+        });
+    });
+
+
+</script>

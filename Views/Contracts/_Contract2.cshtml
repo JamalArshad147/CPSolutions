@@ -1,0 +1,180 @@
+﻿@model CPSolutions.Models.Contract
+
+<style>
+    body {
+        background-color: #f0f0f0;
+    }
+
+    .contract-container {
+        padding: 2rem;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        margin: 2rem auto;
+    }
+
+    .contract-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
+    .contract-details {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+    }
+
+    .company-info,
+    .supplier-info {
+        margin-bottom: 1rem;
+    }
+
+        .company-info h4,
+        .supplier-info h4 {
+            font-size: 1.2rem;
+        }
+
+    .signature-section {
+        margin-top: 2rem;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .signature {
+        text-align: center;
+        border-bottom: 1px dashed #ccc;
+        padding-bottom: 1rem;
+    }
+
+        .signature p {
+            margin-bottom: 0;
+        }
+
+    .btn-container {
+        text-align: center;
+        margin-top: 2rem;
+    }
+</style>
+
+
+
+@if (ViewBag.Dummy)
+{
+
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="contract-container">
+                    <h2 class="contract-title">Contract for Supply of Goods and Services</h2>
+
+                    <div class="row">
+                        <div class="col-md-6 company-info">
+                            <h4>Company</h4>
+                            <p>[Your Company Name]</p>
+                            <p>[Your Company Address]</p>
+                        </div>
+                        <div class="col-md-6 supplier-info">
+                            <h4>Supplier</h4>
+                            <p>[Supplier Name]</p>
+                            <p>[Supplier Address]</p>
+                        </div>
+                    </div>
+
+                    <p class="contract-details">
+                        This contract is made and entered into on this [Date], by and between [Your
+                        Company Name], a company incorporated under the laws of [Your Country], with its registered office at [Your
+                        Company Address] (hereinafter referred to as the "Company"), and [Supplier Name], a company incorporated
+                        under the laws of [Supplier Country], with its registered office at [Supplier Address] (hereinafter referred
+                        to as the "Supplier").
+                    </p>
+
+                    <p class="contract-details">
+                        WHEREAS, the Company desires to obtain certain goods and services from the
+                        Supplier, and the Supplier desires to provide such goods and services to the Company on the terms and
+                        conditions hereinafter set forth.
+                    </p>
+
+                    <div class="signature-section">
+                        <div class="signature">
+                            <p>Company Representative (Print Name)</p>
+                            <p>Date</p>
+                        </div>
+                        <div class="signature">
+                            <p>Supplier Representative (Print Name)</p>
+                            <p>Date</p>
+                        </div>
+                    </div>
+                    <div class="btn-container">
+                        <button type="button" class="btn btn-primary btn-lg">Sign Contract</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+else
+{
+    <div class="container pt-5">
+        <div class="row">
+            <div class="col">
+                <div class="card2">
+                    <div class="contract-container">
+                        <h2 class="contract-title">Contract for Supply of Goods and Services</h2>
+
+                        <table class="contract-details2 table border">
+                            <tbody>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Users.Username)</th>
+                                    <td class="border-left">@Html.DisplayFor(model => model.Users.Username)</td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.Users1.Username)</th>
+                                    <td class="border-left">@Html.DisplayFor(model => model.Users1.Username)</td>
+                                </tr>
+                                <tr>
+                                    <th>@Html.DisplayNameFor(model => model.ContractDetails)</th>
+                                    <td class="border-left">@Html.DisplayFor(model => model.ContractDetails)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <p class="contract-details">
+                            This contract is made  between
+                            CPSolutions, a construction company duly registered under the laws of Pakistan, with its
+                            registered office at 125 Gulberg, Lahore (hereinafter referred to as the "Company"), and @Html.DisplayFor(model => model.Users.Username),
+                            a construction contractor incorporated under the laws of Pakistan, with its registered office at
+                            829 Raiwand Road, Lahore (hereinafter referred to as the "Contractor").
+                        </p>
+
+                        <p class="contract-details">
+                            WHEREAS, the Company desires to engage the Contractor for the construction,
+                            located at Lahore, and the Contractor agrees to provide construction services to the Company
+                            on the terms and conditions hereinafter set forth.
+                        </p>
+
+                        <div class="row justify-content-">
+                            <div class="col">
+                                <div class="price-details">Price: @Html.DisplayFor(model => model.Price)</div>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            @if (CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name) == "Supplier")
+                            {
+                                <a href="/Contracts/ContractAccepted/@Model.ContractId" class="btn BlueBg">Accept & Start Contract! </a>
+                            }
+                            <a href="/Contracts/Index" class="btn DarkBg">Back</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+

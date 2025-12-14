@@ -1,0 +1,104 @@
+<style>
+    body {
+
+    }
+
+    .card {
+        background-color: rgba(255, 255, 255, 0.8);
+        /* Semi-transparent white */
+        backdrop-filter: blur(10px);
+        /* Stronger blur for glassmorphism */
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+        /* Increased shadow size */
+        padding: 3rem;
+        border-radius: 10px;
+        /* Rounded corners */
+        max-width: 800px;
+        color: #333;
+        /* Darker text color for contrast */
+    }
+
+    .contract-details {
+        margin-bottom: 1.5rem;
+    }
+
+    .contract-details th,
+    .contract-details td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .contract-details th {
+        text-align: left;
+        font-weight: bold;
+        width: 150px;
+        /* Set fixed width for labels */
+    }
+
+    #acceptButton {
+        background-color: #388e3c;
+        /* Green color */
+        border-color: #388e3c;
+        color: white;
+        padding: 1rem 2rem;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        /* Indicate clickable button */
+        transition: background-color 0.3s ease;
+        /* Add hover effect */
+    }
+
+    #acceptButton:hover {
+        background-color: #2e7d32;
+        /* Darken green on hover */
+    }
+</style>
+
+<div class="card">
+    <h1>Contract</h1>
+    <table class="contract-details table table-borderless">
+        <tbody>
+            <tr>
+                <th>Employee:</th>
+                <td id="employeeName"></td>
+            </tr>
+            <tr>
+                <th>Supplier:</th>
+                <td id="supplierName"></td>
+            </tr>
+            <tr>
+                <th>Bid ID:</th>
+                <td id="bidId"></td>
+            </tr>
+            <tr>
+                <th>Bid Status:</th>
+                <td id="bidStatus"></td>
+            </tr>
+            <tr>
+                <th>Bid Amount:</th>
+                <td id="bidAmount"></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="text-end">
+        <button type="button" class="btn btn-primary" id="acceptButton">Accept Contract</button>
+    </div>
+</div>
+
+<script>
+    // Replace these with actual values from your data source
+    document.getElementById("employeeName").textContent = "John Doe";
+    document.getElementById("supplierName").textContent = "Acme Supplies";
+    document.getElementById("bidId").textContent = "12345";
+    document.getElementById("bidStatus").textContent = "Open";
+    document.getElementById("bidAmount").textContent = "$1000.00";
+
+    // Example: Handle accept button click (replace with your actual logic)
+    const acceptButton = document.getElementById("acceptButton");
+    acceptButton.addEventListener("click", () =>
+    {
+        alert("Contract accepted!");
+        // Implement your logic to update contract status or perform other actions
+    });
+</script>

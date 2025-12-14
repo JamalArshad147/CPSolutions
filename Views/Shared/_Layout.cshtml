@@ -1,0 +1,354 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CPSolutions</title>
+    <link rel="icon" href="~/icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/FrontEnd/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="~/FrontEnd/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="~/FrontEnd/dist/css/adminlte.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ajax-unobtrusive/3.2.6/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <link href="~/Content/Style.css" rel="stylesheet" />
+
+    <style>
+        .active {
+            background-color: #646a70 !important;
+            color: white !important;
+            transition: 0.3s ease-in-out !important;
+            border-radius: 5px !important;
+            border: 1px solid white;
+        }
+    </style>
+
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+
+        <!--Preloader-->
+        <div class="preloader flex-column justify-content-center align-items-center">
+            <img class="animation__shake" src="~/logo.jpg" alt="AdminLTELogo" height="100" width="300">
+        </div>
+
+        <nav class="main-header navbar navbar-white navbar-light">
+
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a href="/Home/Index">
+                        <img style="border-radius: 10px;" src="~/logo.jpg" alt="AdminLTELogo" height="50" width="100">
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ml-auto ">
+
+                <li class="nav-item">
+
+                    <a class="btn btn-outline-danger" href="/Accounts/Logout">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+
+        </nav>
+        <aside class="main-sidebar sidebar-dark-primary elevation-4">
+            <div class="sidebar">
+                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                    <div class="info">
+
+                        @{
+                            var link = "";
+                            var UserId = CPSolutions.Models.LoginViewModel.GetUserId(User.Identity.Name);
+                            string UserRole = CPSolutions.Models.LoginViewModel.GetUserRole(User.Identity.Name).ToLower();
+                        }
+                        @if (User.Identity.IsAuthenticated)
+                        {
+
+                            var gender = CPSolutions.Models.LoginViewModel.GetUserGender(User.Identity.Name).ToLower();
+                            if (gender.Equals("male"))
+                            {
+                                if (User.Identity.Name == "Jamal@gmail.com")
+                                {
+                                    link = Url.Content("~/jamal.jpg");
+                                }
+                                else
+                                {
+
+                                link = Url.Content("~/FrontEnd/dist/img/avatar5.png");
+                                }
+                            }
+                            else if (gender.Equals("female"))
+                            {
+                                link = Url.Content("~/FrontEnd/dist/img/avatar2.png");
+                            }
+                        }
+
+                        <a href="@Url.Action("Edit", "Users", new { id = UserId })" style="border-radius: 5px;" class="d-block nav-link p-1 border text-white">
+                            <img src="@link" class="img-circle elevation-2 mr-3" width="50" height="50" alt="User Image">@User.Identity.Name
+                        </a>
+
+                    </div>
+                </div>
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                        <li class="nav-item ">
+                            <a href="/Home/Index" class="nav-link border text-white my-2">
+                                <i class="fa-solid fa-house-chimney"></i>
+
+                                <p>Home</p>
+                            </a>
+                        </li>
+                        @if (UserRole == "admin")
+                        {
+                            <li class="nav-item">
+                                <a href="/Users/Index" class="nav-link border text-white my-2">
+                                    <i class="fa-solid fa-users"></i>
+                                    <p>Users</p>
+                                </a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a href="/Bids/Index" class="nav-link border text-white my-2">
+                                <i class="fa fa-gavel"></i>
+                                <p>Bids</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="/Products/Index" class="nav-link border text-white my-2">
+                                <i class="fab fa-product-hunt"></i>
+                                <p>Products</p>
+                            </a>
+                        </li>
+
+                        @if (UserRole != "employee")
+                        {
+                            <li class="nav-item">
+                                <a href="/ProductBids/Index" class="nav-link border text-white my-2">
+                                    <i class="fa fa-paper-plane"></i>
+                                    <p>ProductBids</p>
+                                </a>
+                            </li>
+                        }
+
+                        @if (UserRole == "admin" || UserRole == "employee")
+                        {
+                            <li class="nav-item">
+                                <a href="/AcceptedBids/Index" class="nav-link border text-white my-2">
+                                    <i class="fa fa-check-square"></i>
+                                    <p>ProductBids Accepted</p>
+                                </a>
+                            </li>
+                        }
+
+                        <li class="nav-item">
+                            <a href="/Contracts/Index" class="nav-link border text-white my-2">
+                                <i class="fa-solid fa-file-contract"></i>
+                                <p>Product Contracts</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="/Invoices/Index" class="nav-link border text-white my-2">
+                                <i class="fa-solid fa-receipt"></i>
+                                <p>Product Invoices</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="/Services/Index" class="nav-link border text-white my-2">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                                <p>Services</p>
+                            </a>
+                        </li>
+
+                        @if (UserRole != "employee")
+                        {
+                            <li class="nav-item">
+                                <a href="/ServiceBids/Index" class="nav-link border text-white my-2">
+                                    <i class="fa fa-paper-plane"></i>
+                                    <p>ServiceBids</p>
+                                </a>
+                            </li>
+                        }
+
+
+                        @if (UserRole == "admin" || UserRole == "employee")
+                        {
+                            <li class="nav-item">
+                                <a href="/ServiceAcceptedBids/Index" class="nav-link border text-white my-2">
+                                    <i class="fa fa-check-square"></i>
+                                    <p>ServiceBids Accepted</p>
+                                </a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a href="/ServiceContracts/Index" class="nav-link border text-white my-2">
+                                <i class="fa-solid fa-file-contract"></i>
+                                <p>Service Contracts</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/ServiceInvoices/Index" class="nav-link border text-white my-2">
+                                <i class="fa-solid fa-receipt"></i>
+                                <p>Service Invoices</p>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <div class="content-wrapper">
+            <section class="content">
+                <div class="container-fluid p-0">
+                    @RenderBody()
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="~/FrontEnd/plugins/jquery/jquery.min.js"></script>
+    <script src="~/FrontEnd/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/FrontEnd/dist/js/adminlte.js"></script>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script>
+
+        // Function to save the active link data
+        function saveActiveLink() {
+            const activeLink = document.querySelector('.nav-link.active');
+            if (activeLink) {
+                const linkData = {
+                    href: activeLink.getAttribute('href'),
+                    text: activeLink.innerText
+                };
+                localStorage.setItem('activeLink', JSON.stringify(linkData));
+            }
+        }
+
+        // Function to restore the active link data
+        function restoreActiveLink() {
+            const linkData = JSON.parse(localStorage.getItem('activeLink'));
+            if (linkData) {
+                const activeLink = document.querySelector(`.nav-link[href="${linkData.href}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                } else {
+                    // **New Code:** Remove active class from all links if restored link isn't found
+                    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                }
+            }
+        }
+
+        var storedView = sessionStorage.getItem('storedView');
+        $(document).ready(function () {
+
+            if (storedView) {
+                // Load the corresponding partial view
+                loadContentByUrl(storedView);
+
+            } else {
+                // If no stored view, load the home page by default
+                loadContentByUrl('/Home/Index');
+
+            }
+
+
+            const NavControllerUrls = ["AcceptedBids", "Accounts", "Bids", "Contracts", "Home", "ProductBids", "Users", "Products", "ServiceBids", "Services", "Invoices"];
+
+            const hasNavControllerUrl = str => NavControllerUrls.some(url => str.toLowerCase().includes(url.toLowerCase()));
+
+
+
+
+            // Handle click event for all links
+            $(document).on('click', 'a', function (e) {
+                var url = $(this).attr('href'); // Get the URL of the clicked link
+                if (!hasNavControllerUrl(url)) {
+                    console.log("URL Clicked -> " + url);
+                }
+                else if (!(url.includes("/Accounts/Login") || url.includes("/Accounts/Logout") || url.includes("/Invoices/DownloadInvoice/"))) {
+                    e.preventDefault(); // Prevent default link behavior
+                    loadContentByUrl(url); // Load content dynamically based on the clicked URL
+                    saveActiveLink(); // Save active link data
+                    console.log("URL Clicked -> " + url);
+                }
+            });
+
+            window.onhashchange = function () {
+                var hash = window.location.hash.substring(1); // Remove leading "#"
+                if (hash) {
+                    loadContentByUrl(hash); // Replace 'loadPartialView' with your function
+
+                }
+            };
+
+            // Function to load content based on URL
+            function loadContentByUrl(url) {
+                $.ajax({
+                    url: url,
+                    type: 'GET',
+                    success: function (data) {
+                        $('#ContentContainer').html(data);
+                        window.location.hash = url;
+                        // Store the URL of the loaded partial view
+                        sessionStorage.setItem('storedView', url);
+                         
+                        // Remove active class from all navigation links
+                        const navLinks = document.querySelectorAll('.nav-link');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                        });
+
+                        // Add active class to the navigation link corresponding to the loaded content
+                        const activeLink = document.querySelector(`.nav-link[href="${url}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+
+                        $('table.table').addClass('bg-white', 'border');
+                    },
+                    error: function (xhr, status, error) {
+                        console.log(error);
+                    }
+                });
+            }
+
+            // Restore active link data on page load
+            restoreActiveLink();
+
+            // Add event listeners to navigation links to handle active link state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(navLink => {
+                navLink.addEventListener('click', function (event) {
+                    // Remove active class from all navigation links
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    // Add active class to the clicked navigation link
+                    this.classList.add('active');
+                });
+            });
+        });
+
+    </script>
+
+
+</body>
+</html>
+
+
+

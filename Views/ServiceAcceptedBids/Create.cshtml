@@ -1,0 +1,110 @@
+﻿@model CPSolutions.Models.ServiceAcceptedBids
+
+@using (Ajax.BeginForm("Create", "ServiceAcceptedBids", new AjaxOptions()
+{
+    OnSuccess = "fnSuccess",
+    OnFailure = "fnFailure",
+    HttpMethod = "POST",
+}))
+{
+    @Html.AntiForgeryToken()
+    <h4>ServiceAcceptedBids</h4>
+    <hr />
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.EmployeeId, "EmployeeId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("EmployeeId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.EmployeeId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SupplierId, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.SupplierId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.SupplierId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ServiceBidId, "BidId", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("BidId", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ServiceBidId, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.AcceptDate, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.AcceptDate, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.AcceptDate, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button id="SubBtn" onclick="spin()" type="submit" class="btn BlueBg">Create New</button>
+                @Html.ActionLink("Back to List", "Index", null, new { @class = "btn DarkBg" })
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-6">
+                <p id="Submitted"></p>
+            </div>
+        </div>
+
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+
+<script>
+
+    function spin() {
+        var spinner = '<div class="spinner-border" style="width: 20px; height: 20px;" role="status"></div > Please wait..';
+        $("#SubBtn").html(spinner);
+    }
+
+    function fnSuccess(data) {
+        $("#SubBtn").html("Create New");
+        $("#Submitted").removeClass().addClass("text-success btn");
+        clearInputFields();
+        $("#Submitted").html("New bid created successfully!");
+
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.log(data);
+    }
+
+    function fnFailure(error) {
+        $("#SubBtn").html("Create New");
+        $("#Submitted").removeClass().addClass("text-danger btn");
+        $("#Submitted").html("Submission Failure!");
+        setTimeout(function () {
+            $("#Submitted").html("");
+        }, 2000);
+        console.error(error);
+    }
+
+    function clearInputFields() {
+        // Select all input elements on the page
+        const inputFields = document.querySelectorAll('input');
+
+        // Loop through each input element and set its value to null
+        inputFields.forEach(input => {
+            input.value = null;
+        });
+    }
+
+
+</script>

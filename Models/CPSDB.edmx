@@ -1,0 +1,1471 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="CPSDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AcceptedBids">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmployeeId" Type="int" Nullable="false" />
+          <Property Name="SupplierId" Type="int" Nullable="false" />
+          <Property Name="ProductBidId" Type="int" Nullable="false" />
+          <Property Name="AcceptDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Bid">
+          <Key>
+            <PropertyRef Name="BidId" />
+          </Key>
+          <Property Name="BidId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmployeeId" Type="int" Nullable="false" />
+          <Property Name="BidAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BidStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="DeliveryTime" Type="int" />
+          <Property Name="BidType" Type="nvarchar" MaxLength="255" />
+          <Property Name="BidDescription" Type="nvarchar" MaxLength="255" />
+          <Property Name="Name" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Contract">
+          <Key>
+            <PropertyRef Name="ContractId" />
+          </Key>
+          <Property Name="ContractId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="EmployeeId" Type="int" />
+          <Property Name="ProductBidId" Type="int" />
+          <Property Name="ContractDetails" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedAt" Type="date" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ContractTemplates">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Invoice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ContractId" Type="int" Nullable="false" />
+          <Property Name="CreatedAt" Type="date" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+          <Property Name="FilePath" Type="nvarchar" MaxLength="255" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="255" />
+          <Property Name="FileContentType" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProductName" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ProductBid">
+          <Key>
+            <PropertyRef Name="ProductBidId" />
+          </Key>
+          <Property Name="ProductBidId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SupplierId" Type="int" Nullable="false" />
+          <Property Name="BidId" Type="int" Nullable="false" />
+          <Property Name="BidAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BidStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="DeliveryTime" Type="int" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Service">
+          <Key>
+            <PropertyRef Name="ServiceId" />
+          </Key>
+          <Property Name="ServiceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceName" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ServiceAcceptedBids">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EmployeeId" Type="int" Nullable="false" />
+          <Property Name="SupplierId" Type="int" Nullable="false" />
+          <Property Name="ServiceBidId" Type="int" Nullable="false" />
+          <Property Name="AcceptDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ServiceBid">
+          <Key>
+            <PropertyRef Name="ServiceBidId" />
+          </Key>
+          <Property Name="ServiceBidId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SupplierId" Type="int" Nullable="false" />
+          <Property Name="BidId" Type="int" Nullable="false" />
+          <Property Name="BidAmount" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="BidStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="DeliveryTime" Type="int" />
+          <Property Name="Description" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ServiceContract">
+          <Key>
+            <PropertyRef Name="ContractId" />
+          </Key>
+          <Property Name="ContractId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SupplierId" Type="int" />
+          <Property Name="EmployeeId" Type="int" />
+          <Property Name="ServiceBidId" Type="int" />
+          <Property Name="ContractDetails" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedAt" Type="date" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ServiceContractTemplates">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ServiceInvoice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ContractId" Type="int" Nullable="false" />
+          <Property Name="CreatedAt" Type="date" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="255" />
+          <Property Name="FilePath" Type="nvarchar" MaxLength="255" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="255" />
+          <Property Name="FileContentType" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ServiceUserBids">
+          <Key>
+            <PropertyRef Name="UserBidId" />
+          </Key>
+          <Property Name="UserBidId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="ServiceBidId" Type="int" Nullable="false" />
+          <Property Name="SubmissionDateTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UserBids">
+          <Key>
+            <PropertyRef Name="UserBidId" />
+          </Key>
+          <Property Name="UserBidId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="ProductBidId" Type="int" Nullable="false" />
+          <Property Name="SubmissionDateTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="20" />
+          <Property Name="Username" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="20" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Location" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedAt" Type="date" />
+        </EntityType>
+        <Association Name="FK_Bid_User">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="Bid" Type="Self.Bid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Bid">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_ProductBid">
+          <End Role="ProductBid" Type="Self.ProductBid" Multiplicity="0..1" />
+          <End Role="Contract" Type="Self.Contract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductBid">
+              <PropertyRef Name="ProductBidId" />
+            </Principal>
+            <Dependent Role="Contract">
+              <PropertyRef Name="ProductBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_ServiceBid">
+          <End Role="ServiceBid" Type="Self.ServiceBid" Multiplicity="0..1" />
+          <End Role="ServiceContract" Type="Self.ServiceContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceBid">
+              <PropertyRef Name="ServiceBidId" />
+            </Principal>
+            <Dependent Role="ServiceContract">
+              <PropertyRef Name="ServiceBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_Supplier">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Contract" Type="Self.Contract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Contract">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_SupplierId">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="ServiceContract" Type="Self.ServiceContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceContract">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_User">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Contract" Type="Self.Contract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Contract">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_UserId">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="ServiceContract" Type="Self.ServiceContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceContract">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="ServiceAcceptedBids" Type="Self.ServiceAcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceAcceptedBids">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EmployeeId_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="AcceptedBids" Type="Self.AcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="AcceptedBids">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Invoice_Contract">
+          <End Role="Contract" Type="Self.Contract" Multiplicity="1" />
+          <End Role="Invoice" Type="Self.Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Contract">
+              <PropertyRef Name="ContractId" />
+            </Principal>
+            <Dependent Role="Invoice">
+              <PropertyRef Name="ContractId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Invoice_ServiceContract">
+          <End Role="ServiceContract" Type="Self.ServiceContract" Multiplicity="1" />
+          <End Role="ServiceInvoice" Type="Self.ServiceInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceContract">
+              <PropertyRef Name="ContractId" />
+            </Principal>
+            <Dependent Role="ServiceInvoice">
+              <PropertyRef Name="ContractId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Product_Supplier">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Product" Type="Self.Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBid_Bid">
+          <End Role="Bid" Type="Self.Bid" Multiplicity="1" />
+          <End Role="ProductBid" Type="Self.ProductBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="ProductBid">
+              <PropertyRef Name="BidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBid_Supplier">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="ProductBid" Type="Self.ProductBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ProductBid">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBidId_ProductBid">
+          <End Role="ProductBid" Type="Self.ProductBid" Multiplicity="1" />
+          <End Role="AcceptedBids" Type="Self.AcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductBid">
+              <PropertyRef Name="ProductBidId" />
+            </Principal>
+            <Dependent Role="AcceptedBids">
+              <PropertyRef Name="ProductBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Service_Supplier">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Service" Type="Self.Service" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Service">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceBid_Bid">
+          <End Role="Bid" Type="Self.Bid" Multiplicity="1" />
+          <End Role="ServiceBid" Type="Self.ServiceBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="ServiceBid">
+              <PropertyRef Name="BidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceBid_Supplier">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="ServiceBid" Type="Self.ServiceBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceBid">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceBidId_ServiceBid">
+          <End Role="ServiceBid" Type="Self.ServiceBid" Multiplicity="1" />
+          <End Role="ServiceAcceptedBids" Type="Self.ServiceAcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceBid">
+              <PropertyRef Name="ServiceBidId" />
+            </Principal>
+            <Dependent Role="ServiceAcceptedBids">
+              <PropertyRef Name="ServiceBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Supplier_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="ServiceAcceptedBids" Type="Self.ServiceAcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceAcceptedBids">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SupplierId_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="AcceptedBids" Type="Self.AcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="AcceptedBids">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserBids_ProductBid">
+          <End Role="Bid" Type="Self.Bid" Multiplicity="1" />
+          <End Role="UserBids" Type="Self.UserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="UserBids">
+              <PropertyRef Name="ProductBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserBids_ServiceBidId">
+          <End Role="Bid" Type="Self.Bid" Multiplicity="1" />
+          <End Role="ServiceUserBids" Type="Self.ServiceUserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="ServiceUserBids">
+              <PropertyRef Name="ServiceBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserBids_Users">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="UserBids" Type="Self.UserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="UserBids">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserBids_UsersId">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="ServiceUserBids" Type="Self.ServiceUserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceUserBids">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="CPSDBModelStoreContainer">
+          <EntitySet Name="AcceptedBids" EntityType="Self.AcceptedBids" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Bid" EntityType="Self.Bid" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Contract" EntityType="Self.Contract" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContractTemplates" EntityType="Self.ContractTemplates" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Invoice" EntityType="Self.Invoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProductBid" EntityType="Self.ProductBid" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service" EntityType="Self.Service" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceAcceptedBids" EntityType="Self.ServiceAcceptedBids" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceBid" EntityType="Self.ServiceBid" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceContract" EntityType="Self.ServiceContract" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceContractTemplates" EntityType="Self.ServiceContractTemplates" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceInvoice" EntityType="Self.ServiceInvoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ServiceUserBids" EntityType="Self.ServiceUserBids" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserBids" EntityType="Self.UserBids" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Bid_User" Association="Self.FK_Bid_User">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Bid" EntitySet="Bid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_ProductBid" Association="Self.FK_Contract_ProductBid">
+            <End Role="ProductBid" EntitySet="ProductBid" />
+            <End Role="Contract" EntitySet="Contract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_ServiceBid" Association="Self.FK_Contract_ServiceBid">
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_Supplier" Association="Self.FK_Contract_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Contract" EntitySet="Contract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_SupplierId" Association="Self.FK_Contract_SupplierId">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_User" Association="Self.FK_Contract_User">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Contract" EntitySet="Contract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_UserId" Association="Self.FK_Contract_UserId">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Users" Association="Self.FK_Employee_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceAcceptedBids" EntitySet="ServiceAcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EmployeeId_Users" Association="Self.FK_EmployeeId_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="AcceptedBids" EntitySet="AcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Invoice_Contract" Association="Self.FK_Invoice_Contract">
+            <End Role="Contract" EntitySet="Contract" />
+            <End Role="Invoice" EntitySet="Invoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Invoice_ServiceContract" Association="Self.FK_Invoice_ServiceContract">
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+            <End Role="ServiceInvoice" EntitySet="ServiceInvoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Product_Supplier" Association="Self.FK_Product_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBid_Bid" Association="Self.FK_ProductBid_Bid">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="ProductBid" EntitySet="ProductBid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBid_Supplier" Association="Self.FK_ProductBid_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ProductBid" EntitySet="ProductBid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBidId_ProductBid" Association="Self.FK_ProductBidId_ProductBid">
+            <End Role="ProductBid" EntitySet="ProductBid" />
+            <End Role="AcceptedBids" EntitySet="AcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Service_Supplier" Association="Self.FK_Service_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Service" EntitySet="Service" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceBid_Bid" Association="Self.FK_ServiceBid_Bid">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceBid_Supplier" Association="Self.FK_ServiceBid_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceBidId_ServiceBid" Association="Self.FK_ServiceBidId_ServiceBid">
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+            <End Role="ServiceAcceptedBids" EntitySet="ServiceAcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Supplier_Users" Association="Self.FK_Supplier_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceAcceptedBids" EntitySet="ServiceAcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SupplierId_Users" Association="Self.FK_SupplierId_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="AcceptedBids" EntitySet="AcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserBids_ProductBid" Association="Self.FK_UserBids_ProductBid">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="UserBids" EntitySet="UserBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserBids_ServiceBidId" Association="Self.FK_UserBids_ServiceBidId">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="ServiceUserBids" EntitySet="ServiceUserBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserBids_Users" Association="Self.FK_UserBids_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="UserBids" EntitySet="UserBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserBids_UsersId" Association="Self.FK_UserBids_UsersId">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceUserBids" EntitySet="ServiceUserBids" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="CPSDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Service">
+          <Key>
+            <PropertyRef Name="ServiceId" />
+          </Key>
+          <Property Name="ServiceId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Users" Relationship="Self.FK_Service_Supplier" FromRole="Service" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Gender" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Username" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Location" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Service" Relationship="Self.FK_Service_Supplier" FromRole="Users" ToRole="Service" />
+          <NavigationProperty Name="Bid" Relationship="CPSDBModel.FK_Bid_User" FromRole="Users" ToRole="Bid" />
+          <NavigationProperty Name="Product" Relationship="CPSDBModel.FK_Product_Supplier" FromRole="Users" ToRole="Product" />
+          <NavigationProperty Name="ProductBid" Relationship="CPSDBModel.FK_ProductBid_Supplier" FromRole="Users" ToRole="ProductBid" />
+          <NavigationProperty Name="ServiceBid" Relationship="CPSDBModel.FK_ServiceBid_Supplier" FromRole="Users" ToRole="ServiceBid" />
+          <NavigationProperty Name="Contract" Relationship="CPSDBModel.FK_Contract_Supplier" FromRole="Users" ToRole="Contract" />
+          <NavigationProperty Name="Contract1" Relationship="CPSDBModel.FK_Contract_User" FromRole="Users" ToRole="Contract" />
+          <NavigationProperty Name="UserBids" Relationship="CPSDBModel.FK_UserBids_Users" FromRole="Users" ToRole="UserBids" />
+          <NavigationProperty Name="AcceptedBids" Relationship="CPSDBModel.FK_EmployeeId_Users" FromRole="Users" ToRole="AcceptedBids" />
+          <NavigationProperty Name="AcceptedBids1" Relationship="CPSDBModel.FK_SupplierId_Users" FromRole="Users" ToRole="AcceptedBids" />
+          <NavigationProperty Name="ServiceAcceptedBids" Relationship="CPSDBModel.FK_Employee_Users" FromRole="Users" ToRole="ServiceAcceptedBids" />
+          <NavigationProperty Name="ServiceAcceptedBids1" Relationship="CPSDBModel.FK_Supplier_Users" FromRole="Users" ToRole="ServiceAcceptedBids" />
+          <NavigationProperty Name="ServiceContract" Relationship="CPSDBModel.FK_Contract_SupplierId" FromRole="Users" ToRole="ServiceContract" />
+          <NavigationProperty Name="ServiceContract1" Relationship="CPSDBModel.FK_Contract_UserId" FromRole="Users" ToRole="ServiceContract" />
+          <NavigationProperty Name="ServiceUserBids" Relationship="CPSDBModel.FK_UserBids_UsersId" FromRole="Users" ToRole="ServiceUserBids" />
+          </EntityType>
+        <Association Name="FK_Service_Supplier">
+          <End Role="Users" Type="Self.Users" Multiplicity="0..1" />
+          <End Role="Service" Type="Self.Service" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Service">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="CPSDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Service" EntityType="Self.Service" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <AssociationSet Name="FK_Service_Supplier" Association="Self.FK_Service_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Service" EntitySet="Service" />
+          </AssociationSet>
+          <EntitySet Name="Invoice" EntityType="CPSDBModel.Invoice" />
+          <EntitySet Name="Bid" EntityType="CPSDBModel.Bid" />
+          <AssociationSet Name="FK_Bid_User" Association="CPSDBModel.FK_Bid_User">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Bid" EntitySet="Bid" />
+          </AssociationSet>
+          <EntitySet Name="Product" EntityType="CPSDBModel.Product" />
+          <AssociationSet Name="FK_Product_Supplier" Association="CPSDBModel.FK_Product_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Product" EntitySet="Product" />
+          </AssociationSet>
+          <EntitySet Name="ContractTemplates" EntityType="CPSDBModel.ContractTemplates" />
+          <EntitySet Name="ProductBid" EntityType="CPSDBModel.ProductBid" />
+          <EntitySet Name="ServiceBid" EntityType="CPSDBModel.ServiceBid" />
+          <AssociationSet Name="FK_ProductBid_Bid" Association="CPSDBModel.FK_ProductBid_Bid">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="ProductBid" EntitySet="ProductBid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceBid_Bid" Association="CPSDBModel.FK_ServiceBid_Bid">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBid_Supplier" Association="CPSDBModel.FK_ProductBid_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ProductBid" EntitySet="ProductBid" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceBid_Supplier" Association="CPSDBModel.FK_ServiceBid_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+          </AssociationSet>
+          <EntitySet Name="Contract" EntityType="CPSDBModel.Contract" />
+          <EntitySet Name="UserBids" EntityType="CPSDBModel.UserBids" />
+          <AssociationSet Name="FK_UserBids_ProductBid" Association="CPSDBModel.FK_UserBids_ProductBid">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="UserBids" EntitySet="UserBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_ProductBid" Association="CPSDBModel.FK_Contract_ProductBid">
+            <End Role="ProductBid" EntitySet="ProductBid" />
+            <End Role="Contract" EntitySet="Contract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_Supplier" Association="CPSDBModel.FK_Contract_Supplier">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Contract" EntitySet="Contract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_User" Association="CPSDBModel.FK_Contract_User">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Contract" EntitySet="Contract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Invoice_Contract" Association="CPSDBModel.FK_Invoice_Contract">
+            <End Role="Contract" EntitySet="Contract" />
+            <End Role="Invoice" EntitySet="Invoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserBids_Users" Association="CPSDBModel.FK_UserBids_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="UserBids" EntitySet="UserBids" />
+          </AssociationSet>
+          <EntitySet Name="AcceptedBids" EntityType="CPSDBModel.AcceptedBids" />
+          <AssociationSet Name="FK_EmployeeId_Users" Association="CPSDBModel.FK_EmployeeId_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="AcceptedBids" EntitySet="AcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ProductBidId_ProductBid" Association="CPSDBModel.FK_ProductBidId_ProductBid">
+            <End Role="ProductBid" EntitySet="ProductBid" />
+            <End Role="AcceptedBids" EntitySet="AcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SupplierId_Users" Association="CPSDBModel.FK_SupplierId_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="AcceptedBids" EntitySet="AcceptedBids" />
+          </AssociationSet>
+          <EntitySet Name="ServiceAcceptedBids" EntityType="CPSDBModel.ServiceAcceptedBids" />
+          <EntitySet Name="ServiceContract" EntityType="CPSDBModel.ServiceContract" />
+          <EntitySet Name="ServiceUserBids" EntityType="CPSDBModel.ServiceUserBids" />
+          <AssociationSet Name="FK_UserBids_ServiceBidId" Association="CPSDBModel.FK_UserBids_ServiceBidId">
+            <End Role="Bid" EntitySet="Bid" />
+            <End Role="ServiceUserBids" EntitySet="ServiceUserBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Employee_Users" Association="CPSDBModel.FK_Employee_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceAcceptedBids" EntitySet="ServiceAcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServiceBidId_ServiceBid" Association="CPSDBModel.FK_ServiceBidId_ServiceBid">
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+            <End Role="ServiceAcceptedBids" EntitySet="ServiceAcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Supplier_Users" Association="CPSDBModel.FK_Supplier_Users">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceAcceptedBids" EntitySet="ServiceAcceptedBids" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_ServiceBid" Association="CPSDBModel.FK_Contract_ServiceBid">
+            <End Role="ServiceBid" EntitySet="ServiceBid" />
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_SupplierId" Association="CPSDBModel.FK_Contract_SupplierId">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contract_UserId" Association="CPSDBModel.FK_Contract_UserId">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserBids_UsersId" Association="CPSDBModel.FK_UserBids_UsersId">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="ServiceUserBids" EntitySet="ServiceUserBids" />
+          </AssociationSet>
+          <EntitySet Name="ServiceInvoice" EntityType="CPSDBModel.ServiceInvoice" />
+          <AssociationSet Name="FK_Invoice_ServiceContract" Association="CPSDBModel.FK_Invoice_ServiceContract">
+            <End Role="ServiceContract" EntitySet="ServiceContract" />
+            <End Role="ServiceInvoice" EntitySet="ServiceInvoice" />
+          </AssociationSet>
+          <EntitySet Name="ServiceContractTemplates" EntityType="CPSDBModel.ServiceContractTemplates" />
+          </EntityContainer>
+        <EntityType Name="Invoice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ContractId" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FilePath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FileName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FileContentType" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Contract" Relationship="CPSDBModel.FK_Invoice_Contract" FromRole="Invoice" ToRole="Contract" />
+        </EntityType>
+        <EntityType Name="Bid">
+          <Key>
+            <PropertyRef Name="BidId" />
+          </Key>
+          <Property Name="BidId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+          <Property Name="BidAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BidStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DeliveryTime" Type="Int32" />
+          <Property Name="BidType" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="BidDescription" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_Bid_User" FromRole="Bid" ToRole="Users" />
+          <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ProductBid" Relationship="CPSDBModel.FK_ProductBid_Bid" FromRole="Bid" ToRole="ProductBid" />
+          <NavigationProperty Name="ServiceBid" Relationship="CPSDBModel.FK_ServiceBid_Bid" FromRole="Bid" ToRole="ServiceBid" />
+          <NavigationProperty Name="UserBids" Relationship="CPSDBModel.FK_UserBids_ProductBid" FromRole="Bid" ToRole="UserBids" />
+          <NavigationProperty Name="ServiceUserBids" Relationship="CPSDBModel.FK_UserBids_ServiceBidId" FromRole="Bid" ToRole="ServiceUserBids" />
+        </EntityType>
+        <Association Name="FK_Bid_User">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.Bid" Role="Bid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Bid">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Product">
+          <Key>
+            <PropertyRef Name="ProductId" />
+          </Key>
+          <Property Name="ProductId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProductName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_Product_Supplier" FromRole="Product" ToRole="Users" />
+        </EntityType>
+        <Association Name="FK_Product_Supplier">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="0..1" />
+          <End Type="CPSDBModel.Product" Role="Product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Product">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ContractTemplates">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Address" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ProductBid">
+          <Key>
+            <PropertyRef Name="ProductBidId" />
+          </Key>
+          <Property Name="ProductBidId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SupplierId" Type="Int32" Nullable="false" />
+          <Property Name="BidId" Type="Int32" Nullable="false" />
+          <Property Name="BidAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BidStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DeliveryTime" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Bid" Relationship="CPSDBModel.FK_ProductBid_Bid" FromRole="ProductBid" ToRole="Bid" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_ProductBid_Supplier" FromRole="ProductBid" ToRole="Users" />
+          <NavigationProperty Name="Contract" Relationship="CPSDBModel.FK_Contract_ProductBid" FromRole="ProductBid" ToRole="Contract" />
+          <NavigationProperty Name="AcceptedBids" Relationship="CPSDBModel.FK_ProductBidId_ProductBid" FromRole="ProductBid" ToRole="AcceptedBids" />
+        </EntityType>
+        <EntityType Name="ServiceBid">
+          <Key>
+            <PropertyRef Name="ServiceBidId" />
+          </Key>
+          <Property Name="ServiceBidId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SupplierId" Type="Int32" Nullable="false" />
+          <Property Name="BidId" Type="Int32" Nullable="false" />
+          <Property Name="BidAmount" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="BidStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DeliveryTime" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Bid" Relationship="CPSDBModel.FK_ServiceBid_Bid" FromRole="ServiceBid" ToRole="Bid" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_ServiceBid_Supplier" FromRole="ServiceBid" ToRole="Users" />
+          <NavigationProperty Name="ServiceAcceptedBids" Relationship="CPSDBModel.FK_ServiceBidId_ServiceBid" FromRole="ServiceBid" ToRole="ServiceAcceptedBids" />
+          <NavigationProperty Name="ServiceContract" Relationship="CPSDBModel.FK_Contract_ServiceBid" FromRole="ServiceBid" ToRole="ServiceContract" />
+        </EntityType>
+        <Association Name="FK_ProductBid_Bid">
+          <End Type="CPSDBModel.Bid" Role="Bid" Multiplicity="1" />
+          <End Type="CPSDBModel.ProductBid" Role="ProductBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="ProductBid">
+              <PropertyRef Name="BidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceBid_Bid">
+          <End Type="CPSDBModel.Bid" Role="Bid" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceBid" Role="ServiceBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="ServiceBid">
+              <PropertyRef Name="BidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBid_Supplier">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.ProductBid" Role="ProductBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ProductBid">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceBid_Supplier">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceBid" Role="ServiceBid" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceBid">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Contract">
+          <Key>
+            <PropertyRef Name="ContractId" />
+          </Key>
+          <Property Name="ContractId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="EmployeeId" Type="Int32" />
+          <Property Name="ProductBidId" Type="Int32" />
+          <Property Name="ContractDetails" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ProductBid" Relationship="CPSDBModel.FK_Contract_ProductBid" FromRole="Contract" ToRole="ProductBid" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_Contract_Supplier" FromRole="Contract" ToRole="Users" />
+          <NavigationProperty Name="Users1" Relationship="CPSDBModel.FK_Contract_User" FromRole="Contract" ToRole="Users" />
+          <NavigationProperty Name="Invoice" Relationship="CPSDBModel.FK_Invoice_Contract" FromRole="Contract" ToRole="Invoice" />
+        </EntityType>
+        <EntityType Name="UserBids">
+          <Key>
+            <PropertyRef Name="UserBidId" />
+          </Key>
+          <Property Name="UserBidId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="ProductBidId" Type="Int32" Nullable="false" />
+          <Property Name="SubmissionDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Bid" Relationship="CPSDBModel.FK_UserBids_ProductBid" FromRole="UserBids" ToRole="Bid" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_UserBids_Users" FromRole="UserBids" ToRole="Users" />
+        </EntityType>
+        <Association Name="FK_UserBids_ProductBid">
+          <End Type="CPSDBModel.Bid" Role="Bid" Multiplicity="1" />
+          <End Type="CPSDBModel.UserBids" Role="UserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="UserBids">
+              <PropertyRef Name="ProductBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_ProductBid">
+          <End Type="CPSDBModel.ProductBid" Role="ProductBid" Multiplicity="0..1" />
+          <End Type="CPSDBModel.Contract" Role="Contract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductBid">
+              <PropertyRef Name="ProductBidId" />
+            </Principal>
+            <Dependent Role="Contract">
+              <PropertyRef Name="ProductBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_Supplier">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="0..1" />
+          <End Type="CPSDBModel.Contract" Role="Contract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Contract">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_User">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="0..1" />
+          <End Type="CPSDBModel.Contract" Role="Contract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Contract">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Invoice_Contract">
+          <End Type="CPSDBModel.Contract" Role="Contract" Multiplicity="1" />
+          <End Type="CPSDBModel.Invoice" Role="Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Contract">
+              <PropertyRef Name="ContractId" />
+            </Principal>
+            <Dependent Role="Invoice">
+              <PropertyRef Name="ContractId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserBids_Users">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.UserBids" Role="UserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="UserBids">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AcceptedBids">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+          <Property Name="SupplierId" Type="Int32" Nullable="false" />
+          <Property Name="ProductBidId" Type="Int32" Nullable="false" />
+          <Property Name="AcceptDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_EmployeeId_Users" FromRole="AcceptedBids" ToRole="Users" />
+          <NavigationProperty Name="ProductBid" Relationship="CPSDBModel.FK_ProductBidId_ProductBid" FromRole="AcceptedBids" ToRole="ProductBid" />
+          <NavigationProperty Name="Users1" Relationship="CPSDBModel.FK_SupplierId_Users" FromRole="AcceptedBids" ToRole="Users" />
+        </EntityType>
+        <Association Name="FK_EmployeeId_Users">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.AcceptedBids" Role="AcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="AcceptedBids">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ProductBidId_ProductBid">
+          <End Type="CPSDBModel.ProductBid" Role="ProductBid" Multiplicity="1" />
+          <End Type="CPSDBModel.AcceptedBids" Role="AcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ProductBid">
+              <PropertyRef Name="ProductBidId" />
+            </Principal>
+            <Dependent Role="AcceptedBids">
+              <PropertyRef Name="ProductBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SupplierId_Users">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.AcceptedBids" Role="AcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="AcceptedBids">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ServiceAcceptedBids">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EmployeeId" Type="Int32" Nullable="false" />
+          <Property Name="SupplierId" Type="Int32" Nullable="false" />
+          <Property Name="ServiceBidId" Type="Int32" Nullable="false" />
+          <Property Name="AcceptDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_Employee_Users" FromRole="ServiceAcceptedBids" ToRole="Users" />
+          <NavigationProperty Name="ServiceBid" Relationship="CPSDBModel.FK_ServiceBidId_ServiceBid" FromRole="ServiceAcceptedBids" ToRole="ServiceBid" />
+          <NavigationProperty Name="Users1" Relationship="CPSDBModel.FK_Supplier_Users" FromRole="ServiceAcceptedBids" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="ServiceContract">
+          <Key>
+            <PropertyRef Name="ContractId" />
+          </Key>
+          <Property Name="ContractId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SupplierId" Type="Int32" />
+          <Property Name="EmployeeId" Type="Int32" />
+          <Property Name="ServiceBidId" Type="Int32" />
+          <Property Name="ContractDetails" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ServiceBid" Relationship="CPSDBModel.FK_Contract_ServiceBid" FromRole="ServiceContract" ToRole="ServiceBid" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_Contract_SupplierId" FromRole="ServiceContract" ToRole="Users" />
+          <NavigationProperty Name="Users1" Relationship="CPSDBModel.FK_Contract_UserId" FromRole="ServiceContract" ToRole="Users" />
+          <NavigationProperty Name="ServiceInvoice" Relationship="CPSDBModel.FK_Invoice_ServiceContract" FromRole="ServiceContract" ToRole="ServiceInvoice" />
+        </EntityType>
+        <EntityType Name="ServiceUserBids">
+          <Key>
+            <PropertyRef Name="UserBidId" />
+          </Key>
+          <Property Name="UserBidId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="ServiceBidId" Type="Int32" Nullable="false" />
+          <Property Name="SubmissionDateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Bid" Relationship="CPSDBModel.FK_UserBids_ServiceBidId" FromRole="ServiceUserBids" ToRole="Bid" />
+          <NavigationProperty Name="Users" Relationship="CPSDBModel.FK_UserBids_UsersId" FromRole="ServiceUserBids" ToRole="Users" />
+        </EntityType>
+        <Association Name="FK_UserBids_ServiceBidId">
+          <End Type="CPSDBModel.Bid" Role="Bid" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceUserBids" Role="ServiceUserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Bid">
+              <PropertyRef Name="BidId" />
+            </Principal>
+            <Dependent Role="ServiceUserBids">
+              <PropertyRef Name="ServiceBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Employee_Users">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceAcceptedBids" Role="ServiceAcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceAcceptedBids">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServiceBidId_ServiceBid">
+          <End Type="CPSDBModel.ServiceBid" Role="ServiceBid" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceAcceptedBids" Role="ServiceAcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceBid">
+              <PropertyRef Name="ServiceBidId" />
+            </Principal>
+            <Dependent Role="ServiceAcceptedBids">
+              <PropertyRef Name="ServiceBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Supplier_Users">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceAcceptedBids" Role="ServiceAcceptedBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceAcceptedBids">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_ServiceBid">
+          <End Type="CPSDBModel.ServiceBid" Role="ServiceBid" Multiplicity="0..1" />
+          <End Type="CPSDBModel.ServiceContract" Role="ServiceContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceBid">
+              <PropertyRef Name="ServiceBidId" />
+            </Principal>
+            <Dependent Role="ServiceContract">
+              <PropertyRef Name="ServiceBidId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_SupplierId">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="0..1" />
+          <End Type="CPSDBModel.ServiceContract" Role="ServiceContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceContract">
+              <PropertyRef Name="SupplierId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contract_UserId">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="0..1" />
+          <End Type="CPSDBModel.ServiceContract" Role="ServiceContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceContract">
+              <PropertyRef Name="EmployeeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserBids_UsersId">
+          <End Type="CPSDBModel.Users" Role="Users" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceUserBids" Role="ServiceUserBids" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="ServiceUserBids">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ServiceInvoice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ContractId" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Status" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FilePath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FileName" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="FileContentType" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ServiceContract" Relationship="CPSDBModel.FK_Invoice_ServiceContract" FromRole="ServiceInvoice" ToRole="ServiceContract" />
+        </EntityType>
+        <Association Name="FK_Invoice_ServiceContract">
+          <End Type="CPSDBModel.ServiceContract" Role="ServiceContract" Multiplicity="1" />
+          <End Type="CPSDBModel.ServiceInvoice" Role="ServiceInvoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServiceContract">
+              <PropertyRef Name="ContractId" />
+            </Principal>
+            <Dependent Role="ServiceInvoice">
+              <PropertyRef Name="ContractId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="ServiceContractTemplates">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Address" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="CPSDBModelStoreContainer" CdmEntityContainer="CPSDBEntities">
+          <EntitySetMapping Name="Service">
+            <EntityTypeMapping TypeName="CPSDBModel.Service">
+              <MappingFragment StoreEntitySet="Service">
+                <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="CPSDBModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Invoice">
+            <EntityTypeMapping TypeName="CPSDBModel.Invoice">
+              <MappingFragment StoreEntitySet="Invoice">
+                <ScalarProperty Name="FileContentType" ColumnName="FileContentType" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ContractId" ColumnName="ContractId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Bid">
+            <EntityTypeMapping TypeName="CPSDBModel.Bid">
+              <MappingFragment StoreEntitySet="Bid">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="BidDescription" ColumnName="BidDescription" />
+                <ScalarProperty Name="BidType" ColumnName="BidType" />
+                <ScalarProperty Name="DeliveryTime" ColumnName="DeliveryTime" />
+                <ScalarProperty Name="BidStatus" ColumnName="BidStatus" />
+                <ScalarProperty Name="BidAmount" ColumnName="BidAmount" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="BidId" ColumnName="BidId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product">
+            <EntityTypeMapping TypeName="CPSDBModel.Product">
+              <MappingFragment StoreEntitySet="Product">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+                <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContractTemplates">
+            <EntityTypeMapping TypeName="CPSDBModel.ContractTemplates">
+              <MappingFragment StoreEntitySet="ContractTemplates">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProductBid">
+            <EntityTypeMapping TypeName="CPSDBModel.ProductBid">
+              <MappingFragment StoreEntitySet="ProductBid">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="DeliveryTime" ColumnName="DeliveryTime" />
+                <ScalarProperty Name="BidStatus" ColumnName="BidStatus" />
+                <ScalarProperty Name="BidAmount" ColumnName="BidAmount" />
+                <ScalarProperty Name="BidId" ColumnName="BidId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="ProductBidId" ColumnName="ProductBidId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceBid">
+            <EntityTypeMapping TypeName="CPSDBModel.ServiceBid">
+              <MappingFragment StoreEntitySet="ServiceBid">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="DeliveryTime" ColumnName="DeliveryTime" />
+                <ScalarProperty Name="BidStatus" ColumnName="BidStatus" />
+                <ScalarProperty Name="BidAmount" ColumnName="BidAmount" />
+                <ScalarProperty Name="BidId" ColumnName="BidId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="ServiceBidId" ColumnName="ServiceBidId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Contract">
+            <EntityTypeMapping TypeName="CPSDBModel.Contract">
+              <MappingFragment StoreEntitySet="Contract">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ContractDetails" ColumnName="ContractDetails" />
+                <ScalarProperty Name="ProductBidId" ColumnName="ProductBidId" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="ContractId" ColumnName="ContractId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserBids">
+            <EntityTypeMapping TypeName="CPSDBModel.UserBids">
+              <MappingFragment StoreEntitySet="UserBids">
+                <ScalarProperty Name="SubmissionDateTime" ColumnName="SubmissionDateTime" />
+                <ScalarProperty Name="ProductBidId" ColumnName="ProductBidId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="UserBidId" ColumnName="UserBidId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AcceptedBids">
+            <EntityTypeMapping TypeName="CPSDBModel.AcceptedBids">
+              <MappingFragment StoreEntitySet="AcceptedBids">
+                <ScalarProperty Name="AcceptDate" ColumnName="AcceptDate" />
+                <ScalarProperty Name="ProductBidId" ColumnName="ProductBidId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceAcceptedBids">
+            <EntityTypeMapping TypeName="CPSDBModel.ServiceAcceptedBids">
+              <MappingFragment StoreEntitySet="ServiceAcceptedBids">
+                <ScalarProperty Name="AcceptDate" ColumnName="AcceptDate" />
+                <ScalarProperty Name="ServiceBidId" ColumnName="ServiceBidId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceContract">
+            <EntityTypeMapping TypeName="CPSDBModel.ServiceContract">
+              <MappingFragment StoreEntitySet="ServiceContract">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ContractDetails" ColumnName="ContractDetails" />
+                <ScalarProperty Name="ServiceBidId" ColumnName="ServiceBidId" />
+                <ScalarProperty Name="EmployeeId" ColumnName="EmployeeId" />
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+                <ScalarProperty Name="ContractId" ColumnName="ContractId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceUserBids">
+            <EntityTypeMapping TypeName="CPSDBModel.ServiceUserBids">
+              <MappingFragment StoreEntitySet="ServiceUserBids">
+                <ScalarProperty Name="SubmissionDateTime" ColumnName="SubmissionDateTime" />
+                <ScalarProperty Name="ServiceBidId" ColumnName="ServiceBidId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="UserBidId" ColumnName="UserBidId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceInvoice">
+            <EntityTypeMapping TypeName="CPSDBModel.ServiceInvoice">
+              <MappingFragment StoreEntitySet="ServiceInvoice">
+                <ScalarProperty Name="FileContentType" ColumnName="FileContentType" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="FilePath" ColumnName="FilePath" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="ContractId" ColumnName="ContractId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ServiceContractTemplates">
+            <EntityTypeMapping TypeName="CPSDBModel.ServiceContractTemplates">
+              <MappingFragment StoreEntitySet="ServiceContractTemplates">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

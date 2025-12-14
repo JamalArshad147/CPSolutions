@@ -1,0 +1,90 @@
+﻿@model IEnumerable<CPSolutions.Models.ContractTemplates>
+
+<div class="container-fluid pt-2">
+    <div class="row justify-content-end">
+        <div class="col">
+            <h5 class="text-primary mr-3">Active Template</h5>
+            <select id="templateDropdown" class="custom-select">
+                @{ int count = 1;}
+                @foreach (var item in Model)
+                {
+                    <option value="@item.Address" @(item.Status == "Active" ? "selected" : "")>Template @count</option>
+                    count++;
+                }
+            </select>
+            <a href="/Contracts/Index" class="btn DarkBg">Back</a>
+        </div>
+        <div class="col pt-3 pl-5 m-1">
+            <form id="addContractForm" enctype="multipart/form-data">
+                <label for="formFile" class="form-label">Add a new Template</label>
+                <input class="form-control p-1 bg-white d-inline-block" id="file" type="file" name="file">
+                <input type="submit" class="btn OrangeBg mb-2" value="Save" />
+                <h4 class="response"></h4>
+            </form>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<div class="container-fluid pt-5">
+    <div class="row justify-content-center">
+        <div class="col">
+            <div id="templateContainer">
+                <!-- Contract template will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Form Submission
+        $('#addContractForm').submit(function (e) {
+            e.preventDefault(); // Prevent default form submission
+            var formData = new FormData(this); // Get form data
+            $.ajax({
+                url: '/Contracts/AddContract', // Endpoint to add contract
+                type: 'POST',
+                processData: false,
+                contentType: false,
+                data: formData,
+                success: function (response) {
+                    $('.response').html(response); // Display response message
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error adding contract:', error);
+                    $('.response').html('Error adding contract'); // Display error message
+                }
+            });
+        });
+
+        // Load partial view using AJAX
+        function loadPartialView(selectedTemplate) {
+            $.ajax({
+                url: '/Contracts/SetTemplate',
+                type: 'POST',
+                data: { selectedTemplate: selectedTemplate },
+                success: function (response) {
+                    $('#templateContainer').html(response); // Load template into container
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching template:', error);
+                }
+            });
+        }
+
+        // Trigger initial AJAX request on page load
+        loadPartialView($('#templateDropdown').val());
+
+        // Event listener for dropdown selection
+        $('#templateDropdown').change(function () {
+            var selectedTemplate = $(this).val();
+            if (selectedTemplate !== '') {
+                loadPartialView(selectedTemplate); // Load selected template
+            } else {
+                $('#templateContainer').html(''); // Clear template container
+            }
+        });
+    });
+</script>
